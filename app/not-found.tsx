@@ -1,0 +1,2 @@
+import {Action,Kicker} from '@/components/Common'
+export default function Missing(){return <div className="wrap section"><Kicker>404 · Page not found</Kicker><h1>Let’s find another way.</h1><p className="lead">This page may have moved. Explore the directory or return to the table.</p><div className="actions"><Action href="/opportunities">Explore opportunities</Action><a className="inline-link" href="/">Back home</a></div></div>}
