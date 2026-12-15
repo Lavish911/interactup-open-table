@@ -9,7 +9,7 @@ An independent website reimagination for **InteractUp** prepared for the **Inter
 - **Concept:** The Open Table (*"Good ideas need company."*)
 - **Navigation Principle:** Discover. Experience. Connect.
 - **Palette:** Paper (`#FBF7ED`), Ink (`#142629`), Pine (`#00594F`), Deep Pine (`#00433D`), Vermilion (`#B93220`), Yellow (`#FFD265`), Mint (`#DDEDE5`), Secondary Ink (`#465D5B`), Focus Blue (`#153BA0`).
-- **Typography:** Local variable subsets of **Bricolage Grotesque** (display/headings) and **Inter** (body/UI) under SIL Open Font License 1.1 (`public/bricolage-grotesque-LICENSE.txt`, `public/inter-LICENSE.txt`).
+- **Typography:** Local variable subsets of **Bricolage Grotesque** (display/headings) and **Inter** (body/UI) loaded via `next/font/local` with `Arial` metric fallbacks (`~89.6 KB` combined) under SIL Open Font License 1.1 (`public/bricolage-grotesque-LICENSE.txt`, `public/inter-LICENSE.txt`).
 
 ## Tech Stack & Installed Versions
 
@@ -68,5 +68,6 @@ npm run start         # next start (default port 3000)
 
 - Not yet deployed to a public production hosting URL (only built and verified locally in this phase).
 - No real backend, CRM, database, or server-side enquiry submission; partner drafts are assembled in browser memory for manual copy/paste into InteractUp's public WhatsApp channel.
-- Automated Playwright tests ran against headless/system Chrome on Windows (`320px–1440px`); physical mobile device testing, Safari/Firefox cross-engine passes, Lighthouse lab runs, and screen-reader (NVDA/VoiceOver) manual sweeps remain recommended prior to final submission.
-- All prototype pages include `robots: { index: false, follow: true }` until adopted.
+- Verified locally in Google Chrome (`13.8.0` Lighthouse Desktop Perf `100` / A11y `100` / BP `100`; Mobile Perf `81` / A11y `100` / BP `100` on `/`, Perf `82` / A11y `100` on `/switch-sides`), Microsoft Edge (`200` OK across primary routes), `@axe-core/playwright`, and `320px–1440px` + `200%` zoom layouts. Physical mobile device testing, Safari/Firefox cross-engine passes, and screen-reader (NVDA/VoiceOver) manual sweeps remain recommended prior to final submission.
+- All prototype pages include `robots: { index: false, follow: true }` until adopted (intentionally lowering Lighthouse SEO category scores to `66–69`).
+- Independent creative review package prepared outside the repo at `../neon-review/`.

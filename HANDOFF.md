@@ -42,6 +42,12 @@ No manual code edits by a human participant are claimed here; all repository art
    - Inspected desktop (`1440px`) and mobile (`390px`) screenshots across Home, Opportunities, Switch Sides, Colleges, and Brands and refined `.badge` inline-flex alignment, wrapped `.inline-link` alignment, `:focus-visible` step heading focus, and mobile textarea height.
 7. **Documentation**
    - Created `README.md` and `HANDOFF.md`.
+8. **Phase 4 Creative Excellence & Performance Optimization**
+   - **Hero & Homepage Storytelling (`app/page.tsx`, `app/globals.css`, `components/Pathways.tsx`):** Framed `public/table.webp` with a `#EFE6D0` parchment stage and pinned yellow Open Table slip; added responsive `<Image sizes="(max-width: 720px) 92vw, 590px" />` optimization (saving ~191 KiB on mobile); added a `Discover · Experience · Connect` rail and vermilion underline sweep; tightened `320px` header wrapping; numbered `01–04` pathways with red-pen tab; added a deep-pine circular arc and dual-seat quote header in the Switch Sides band; converted `#evidence` into an archival double-ruled **Reported Format Clipping** for TurnCoat and MockPress; enriched College/Brand homepage panels with clear audience points.
+   - **Switch Sides Tabletop Metaphor (`components/SwitchSidesExercise.tsx`, `app/activities.css`):** Added two-seat previews in topic cards, a **Two-Seat Table Arena** with a rotating circular fulcrum emblem, a waiting seat in Step 2b, a Deep Pine + Yellow spotlight panel (`Now arguing`) paired with a muted `Paused` original seat in Step 3, and `Objection 01` / `02` radio slips.
+   - **Directory, Details & Partner Differentiation (`app/opportunities/page.tsx`, `app/opportunities/[slug]/page.tsx`, `app/colleges/page.tsx`, `app/brands/page.tsx`, `components/Listing.tsx`):** Added quick goal tabs and dashed past-stage isolation on `/opportunities`; added `.panel-head` and archived styling on detail pages; added an at-a-glance strip and `01–08` numbered checklist on `/colleges`; converted `/brands` from 3 cards to a 3-column asymmetric **Collaboration Ledger** (`Published basis` vs `Proposed conversation`) plus a 3-stage **Proposed Output Example**.
+   - **Zero-CLS Fonts & Audits (`app/layout.tsx`):** Migrated `Inter` and `Bricolage Grotesque` to `next/font/local` with `Arial` fallback metric adjustment, eliminating font-swap layout shift (`CLS`: `0.001` desktop `/`, `0` mobile `/` and `/switch-sides`).
+   - **Independent Neon Review Package (`../neon-review/`):** Prepared `PROJECT_CONTEXT.md`, `DESIGN_BRIEF.md`, `REVIEW_NOTES.md`, `assets/`, before-and-after `screenshots/` across `320px–1440px`, and `REVIEW_PACKAGE.zip`.
 
 ## 2. Verification Results (Latest Run)
 
@@ -49,12 +55,16 @@ No manual code edits by a human participant are claimed here; all repository art
 - `npm run lint` (`eslint .`): Passed (`0` errors, `0` warnings).
 - `npm test` (`tsx --test tests/unit.test.ts`): Passed (`13/13` tests across `5` suites).
 - `npm run build` (`next build --webpack`): Passed (`0` errors; all routes built cleanly).
-- `npm run test:browser` (`playwright test` against production `next start` on `127.0.0.1:3100` using local Chrome): Passed (`26/26` tests, including `@axe-core/playwright` on all 12 routes and overflow checks at `320, 360, 390, 768, 1024, 1440` px).
+- `npm run test:browser` (`playwright test` against production `next start` on `127.0.0.1:3100` using local Chrome): Passed (`25/25` tests, including `@axe-core/playwright` on all 12 routes + Switch Sides Step 3 spotlight and overflow checks at `320, 360, 390, 768, 1024, 1440` px).
+- **200% Zoom & Microsoft Edge:** `0` horizontal overflow at `640px` CSS width across `/`, `/opportunities`, `/switch-sides`, `/colleges`, `/brands`; Edge returned HTTP `200` on all tested routes.
+- **Lighthouse `13.8.0` (on `127.0.0.1:3000`):**
+  - `/` Desktop: Perf `100`, A11y `100`, Best Practices `100`, SEO `69` (`noindex`), `LCP 0.6 s`, `FCP 0.3 s`, `TBT 60 ms`, `CLS 0.001`.
+  - `/` Mobile: Perf `81`, A11y `100`, Best Practices `100`, SEO `69` (`noindex`), `LCP 2.6 s`, `FCP 1.1 s`, `TBT 640 ms`, `CLS 0`.
+  - `/switch-sides` Mobile: Perf `82`, A11y `100`, Best Practices `100`, SEO `66` (`noindex`), `LCP 1.0 s`, `FCP 1.0 s`, `TBT 750 ms`, `CLS 0`.
 
 ## 3. Remaining Deployment & Submission Requirements
 
-1. Run an optional manual/visual polish pass (planned refinement phase) if desired before freezing the release commit.
+1. Optional Google AI Studio (Neon) creative review using `../neon-review/REVIEW_PACKAGE.zip`.
 2. Deploy to Vercel (or another compatible Node/Next.js host supporting dynamic server rendering) and verify all 12 routes + `/404` + external links signed out over HTTPS.
-3. Run Lighthouse checks on the deployed production URL and verify mobile performance/accessibility targets.
-4. Perform a quick real-phone touch & screen-reader verification pass where available.
-5. Prepare the hackathon walkthrough video, consolidated `.docx`, and Google Drive submission package with public read permissions before the 11:00 PM IST internal target (11:59 PM IST official cutoff).
+3. Perform a quick real-phone touch & screen-reader verification pass where available and re-run Lighthouse against the deployed HTTPS origin.
+4. Prepare the hackathon walkthrough video, consolidated `.docx`, and Google Drive submission package with public read permissions before the 11:00 PM IST internal target (11:59 PM IST official cutoff).
