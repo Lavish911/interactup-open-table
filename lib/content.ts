@@ -28,7 +28,7 @@ export type Item={
  form?:'pro'|'fluency'|'mind'; chat?:string;cutoff?:string;starts?:string;confirmed?:string;conflict?:boolean;when?:string;past?:string;related:string;relatedText:string
 }
 export const items:Item[]=[
-{slug:'fluency-sessions',title:'Fluency Sessions',goal:'Speak',kind:'Programme',tags:'public speaking voice weekly confidence',
+{slug:'fluency-sessions',title:'Fluency Sessions',goal:'Speak',kind:'Programme',tags:'public speaking voice speech practice fluency weekly confidence',
 summary:'Organise a response on the spot and practise speaking in a small group.',
 audience:'Students and working professionals. Entry is by invitation.',commitment:'Weekly batches. Next session date unconfirmed.',cost:'Coaching is described as free. Confirm terms for your batch.',
 note:'The application asks about your goals, confidence, age, affiliation and contact details. Completing it does not guarantee a place.',source:sources.home,form:'fluency',related:'/switch-sides',relatedText:'Practise with Switch Sides'},
@@ -44,7 +44,7 @@ note:'The study group form describes small groups and a weekly assignment. Ask a
 summary:'Meet fellow professionals and compare notes on careers across disciplines.',
 audience:'Graduates and young professionals from different fields.',commitment:'City meetups depend on local interest. No date confirmed.',cost:'General network fee not confirmed.',
 note:'Choose the general network for any discipline. The separate management graduates group is specifically for MBA and PGDM graduates.',source:sources.home,form:'pro',related:'/opportunities/fluency-sessions',relatedText:'Explore Fluency Sessions'},
-{slug:'valuation-vanguard',title:'Valuation Vanguard',goal:'Build',kind:'Competition',tags:'finance research analysis company mentorship',
+{slug:'valuation-vanguard',title:'Valuation Vanguard',goal:'Build',kind:'Competition',tags:'finance research analysis company mentorship valuation',
 summary:'Analyse a company and present the reasoning behind a valuation.',
 audience:'Individual participation. The listing describes open eligibility.',commitment:'Live mentorship and an individual company analysis. Analysis stage ends 9 March 2027, 6:48 am IST.',cost:'The published listing describes free mentorship.',
 note:'The registration deadline and analysis deadline are different. Check the current intake and any group requirements with the organiser on Unstop.',source:sources.value,when:'Published registration cutoff',cutoff:'2027-01-31T06:48:00+05:30',past:'Registration deadline passed',related:'/opportunities/startup-launchpad',relatedText:'Explore Startup Launchpad'},
