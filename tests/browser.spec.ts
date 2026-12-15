@@ -54,6 +54,54 @@ test.describe('routes, accessibility and 404 handling',()=>{
 })
 
 test.describe('homepage, navigation and responsive overflow',()=>{
+ test('switches all four Living Open Table seats via mouse, keyboard, touch and supports static fallback',async ({page,browser})=>{
+  await page.setViewportSize({width:1440,height:900})
+  await page.goto('/')
+
+  // All 4 seats update spatial indicator, aria-pressed and destination link
+  const expected=[
+   ['Speak','fluency-sessions'],
+   ['Build','startup-launchpad'],
+   ['Lead','mind-nutrients'],
+   ['Meet','professional-community']
+  ] as const
+
+  for(const [goal,slug] of expected){
+   const btn=page.getByRole('button',{name:new RegExp(goal,'i')})
+   await btn.click()
+   await expect(btn).toHaveAttribute('aria-pressed','true')
+   await expect(page.locator('.living-table-wrap')).toHaveAttribute('data-active-seat',goal.toLowerCase())
+   await expect(page.locator('.task .inline-link')).toHaveAttribute('href',`/opportunities/${slug}`)
+  }
+
+  // Arrow-key navigation moves around the table cleanly
+  const speakBtn=page.getByRole('button',{name:/Speak/i})
+  await speakBtn.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(page.getByRole('button',{name:/Build/i})).toHaveAttribute('aria-pressed','true')
+  await expect(page.getByRole('button',{name:/Build/i})).toBeFocused()
+  await page.keyboard.press('ArrowLeft')
+  await expect(speakBtn).toHaveAttribute('aria-pressed','true')
+
+  // Touch-compatible mobile seat interaction
+  const touchCtx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true})
+  const touchPage=await touchCtx.newPage()
+  await touchPage.goto('/')
+  await touchPage.getByRole('button',{name:/Lead/i}).tap()
+  await expect(touchPage.locator('.task')).toContainText('Mind Nutrients')
+  await expect(touchPage.locator('.task .inline-link')).toHaveAttribute('href','/opportunities/mind-nutrients')
+  await touchCtx.close()
+
+  // Static no-JS fallback preserves direct opportunity links
+  const staticCtx=await browser.newContext({javaScriptEnabled:false})
+  const staticPage=await staticCtx.newPage()
+  await staticPage.goto('/')
+  await expect(staticPage.locator('h1')).toContainText('Good ideas')
+  await expect(staticPage.locator('.noscript-paths a')).toHaveCount(4)
+  await expect(staticPage.locator('.noscript-paths a[href="/opportunities/startup-launchpad"]')).toBeVisible()
+  await staticCtx.close()
+ })
+
  test('switches homepage goal preview and manages mobile menu keyboard focus',async ({page})=>{
   await page.setViewportSize({width:1440,height:900})
   await page.goto('/')
@@ -163,9 +211,12 @@ test.describe('Switch Sides interactive journey',()=>{
   await expect(page.locator('h1')).toHaveCount(1)
   await expect(page.locator('.waiting-seat')).toContainText('Keep every meeting mixed')
   await expect(page.locator('.first-choice-box')).toContainText('What would help a first-time visitor take part?')
+  await expect(page.locator('.seat-track')).not.toHaveClass(/is-switched/)
   await page.getByRole('button',{name:/Switch sides/i}).click()
 
   await expect(page.locator('.step-counter')).toHaveText('Step 3 of 4')
+  await expect(page.locator('.seat-track')).toHaveClass(/is-switched/)
+  await expect(page.locator('.table-mat')).toHaveClass(/is-switched-mat/)
   await expect(page.locator('.side-opposing')).toContainText('Keep every meeting mixed')
 
   // Validation on missing concern
@@ -270,6 +321,9 @@ test.describe('Colleges and Brands partner enquiry journeys',()=>{
 
  test('respects reduced motion preference',async ({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto('/')
+  const tableDuration=await page.locator('.table-surface').evaluate(el=>getComputedStyle(el).transitionDuration)
+  expect(tableDuration).toBe('0s')
   await page.goto('/switch-sides')
   const duration=await page.locator('.button').first().evaluate(el=>getComputedStyle(el).transitionDuration)
   expect(duration).toBe('0s')

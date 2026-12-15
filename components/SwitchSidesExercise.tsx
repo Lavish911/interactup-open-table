@@ -252,7 +252,14 @@ export default function SwitchSidesExercise({speakSource}:{speakSource:string}){
      <section aria-labelledby="step-heading" className="exercise-stage appear">
       <h2 id="step-heading" ref={headingRef} tabIndex={-1}>Make your case in one sentence, silently or aloud.</h2>
       <p className="small">No recording or text entry needed. Frame your opening reason from this seat before crossing the table.</p>
-      <div className="table-mat">
+      <div className="table-mat" data-stage="explain">
+       <div className="seat-track" aria-hidden="true">
+        <span className="seat-node is-current">1 · {chosen.shortLabel}</span>
+        <span className="seat-rail">
+         <span className="seat-marker"/>
+        </span>
+        <span className="seat-node">2 · {opposing.shortLabel}</span>
+       </div>
        <div className="table-arena">
         <article className="perspective-box first-choice-box">
          <p className="eyebrow">Your seat · {chosen.shortLabel}</p>
@@ -289,9 +296,16 @@ export default function SwitchSidesExercise({speakSource}:{speakSource:string}){
       <h2 id="step-heading" ref={headingRef} tabIndex={-1}>Now argue for the other side.</h2>
       <p className="small">You have moved across the table. Read the opposing case at full weight, then pick what concern challenges your original view most.</p>
 
-      <div className="table-mat">
+      <div className="table-mat is-switched-mat" data-stage="switch">
+       <div className="seat-track is-switched" aria-hidden="true">
+        <span className="seat-node is-paused">1 · {chosen.shortLabel}</span>
+        <span className="seat-rail">
+         <span className="seat-marker"/>
+        </span>
+        <span className="seat-node is-current">2 · {opposing.shortLabel}</span>
+       </div>
        <div className="table-arena is-switched">
-        <article className="perspective-box side-original">
+        <article className="perspective-box side-original is-receding">
          <div className="seat-status-row">
           <p className="eyebrow">Your first choice</p>
           <span className="seat-muted-pill">Paused</span>
@@ -315,7 +329,7 @@ export default function SwitchSidesExercise({speakSource}:{speakSource:string}){
        </div>
       </div>
 
-      <div className="concern-section">
+      <div className="concern-section appear-notes">
        <h3>What is the strongest concern about your first choice?</h3>
        {state.error&&(
         <p id={errorId} className="inline-error" role="alert">{state.error}</p>
@@ -389,14 +403,14 @@ export default function SwitchSidesExercise({speakSource}:{speakSource:string}){
       </div>
 
       {concern?(
-       <div className="task revision-slip">
+       <div className="task revision-slip appear-slip">
         <p className="eyebrow"><Sparkles size={14} aria-hidden="true"/> Concern noted · {concern.label}</p>
         <h3>One practical revision</h3>
         <p className="lead">{concern.revision}</p>
         <p className="reflection-prompt"><strong>Reflect:</strong> {concern.reflectionFollowUp} Would this change your original decision? Why?</p>
        </div>
       ):(
-       <div className="task revision-slip">
+       <div className="task revision-slip appear-slip">
         <p className="eyebrow">Reflection skipped</p>
         <h3>Which risk would you check before deciding?</h3>
         <p>Look at both positions above and decide what small safeguard you would test first if you tried your proposal.</p>

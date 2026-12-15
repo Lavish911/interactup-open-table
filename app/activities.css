@@ -53,10 +53,25 @@
 .seat-preview{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding-top:10px;border-top:1px dashed var(--rule);font-size:.8rem;font-weight:620;color:var(--ink)}
 .seat-preview svg{color:var(--red)}
 
-/* Two-seat Open Table Arena */
-.table-mat{position:relative;margin:22px 0;padding:18px;background:#f4ede0;border:1px solid #1426291f;border-radius:14px;overflow:hidden}
-.table-mat::before{content:"";position:absolute;inset:12% 16%;border-radius:999px;border:1px dashed #00594f26;pointer-events:none}
-.table-arena{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:14px;align-items:stretch}
+/* Two-seat Open Table Arena & Seat-Crossing Choreography */
+.table-mat{position:relative;margin:22px 0;padding:18px;background:#f4ede0;border:1px solid #1426291f;border-radius:14px;overflow:hidden;perspective:1100px}
+.table-mat::before{content:"";position:absolute;inset:14% 16%;border-radius:999px;border:1px dashed #00594f29;pointer-events:none;transition:transform .48s cubic-bezier(.22,1,.36,1)}
+.table-mat.is-switched-mat::before{transform:scale(1.03) rotate(12deg)}
+
+.seat-track{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin-bottom:14px;padding:8px 14px;background:#fbf7ed;border:1px solid #1426291a;border-radius:999px;font-size:.74rem;font-weight:720;text-transform:uppercase;letter-spacing:.06em}
+.seat-node{color:var(--muted);white-space:nowrap}
+.seat-node.is-current{color:var(--green)}
+.seat-node.is-paused{color:var(--muted);text-decoration:line-through}
+.seat-rail{position:relative;height:3px;background:#1426291f;border-radius:999px}
+.seat-marker{position:absolute;top:50%;left:0;width:14px;height:14px;border-radius:50%;background:var(--green);border:2px solid #fff;box-shadow:0 2px 5px #14262933;transform:translate(0,-50%);transition:left .48s cubic-bezier(.22,1,.36,1),background .25s}
+.seat-track:not(.is-switched) .seat-marker{left:0}
+.seat-track.is-switched .seat-marker{left:calc(100% - 14px);background:var(--sun);border-color:var(--ink);animation:markerCross .48s cubic-bezier(.22,1,.36,1)}
+@keyframes markerCross{from{left:0;background:var(--green)}to{left:calc(100% - 14px);background:var(--sun)}}
+
+.table-arena{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:14px;align-items:stretch;transform-style:preserve-3d}
+.table-arena.is-switched{animation:tableSwing .5s cubic-bezier(.22,1,.36,1)}
+@keyframes tableSwing{0%{transform:rotateY(-7deg) rotateX(2.5deg) scale(.985)}100%{transform:none}}
+
 .perspective-box{padding:22px;border-radius:8px;background:#fff;border:1px solid var(--rule)}
 .perspective-box h3{margin:10px 0 12px}
 .first-choice-box{background:var(--color-mint);border:2px solid var(--green)}
@@ -66,8 +81,9 @@
 
 .table-fulcrum{position:relative;display:grid;place-items:center}
 .table-fulcrum::before{content:"";position:absolute;top:12px;bottom:12px;left:50%;width:1px;background:var(--rule);transform:translateX(-50%)}
-.fulcrum-badge{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--color-paper);border:1.5px solid var(--ink);color:var(--ink);transition:transform .24s cubic-bezier(.22,1,.36,1),background .2s}
-.table-fulcrum.switched .fulcrum-badge{background:var(--sun);border-color:var(--ink);transform:rotate(180deg)}
+.fulcrum-badge{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--color-paper);border:1.5px solid var(--ink);color:var(--ink)}
+.table-fulcrum.switched .fulcrum-badge{background:var(--sun);border-color:var(--ink);animation:fulcrumTurn .48s cubic-bezier(.22,1,.36,1)}
+@keyframes fulcrumTurn{from{transform:rotate(0deg) scale(.9)}to{transform:rotate(180deg) scale(1)}}
 
 .seat-status-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .seat-status-row .eyebrow{margin-bottom:0}
@@ -75,6 +91,8 @@
 .seat-active-pill{font-size:.72rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em;padding:3px 9px;border-radius:4px;background:var(--sun);color:var(--ink)}
 
 .side-original{background:#fbf7ed;border-color:#14262930}
+.side-original.is-receding{animation:seatRecede .44s cubic-bezier(.22,1,.36,1)}
+@keyframes seatRecede{from{background:var(--color-mint);transform:translateX(12px)}to{background:#fbf7ed;transform:none}}
 .side-original-case{color:var(--muted)}
 .side-opposing.is-spotlight{background:var(--green);color:#fff;border:2px solid var(--deep-pine);box-shadow:5px 6px 0 #14262922}
 .side-opposing.is-spotlight .eyebrow{display:inline-flex;align-items:center;gap:6px;color:var(--sun)}
@@ -85,8 +103,12 @@
 .side-balanced .eyebrow{color:var(--green)}
 .sides-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:22px 0}
 
-.appear-switch{animation:switchIn .24s cubic-bezier(.22,1,.36,1)}
-@keyframes switchIn{from{opacity:.65;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+.appear-switch{animation:spotlightArrive .48s cubic-bezier(.22,1,.36,1)}
+@keyframes spotlightArrive{from{transform:translateX(14px) translateY(8px) scale(.97)}to{transform:none}}
+.appear-notes{animation:notesSettle .44s cubic-bezier(.22,1,.36,1)}
+@keyframes notesSettle{from{transform:translateY(8px)}to{transform:none}}
+.appear-slip{animation:slipLand .44s cubic-bezier(.22,1,.36,1)}
+@keyframes slipLand{from{transform:rotate(1deg) translateY(8px) scale(.985)}to{transform:rotate(-.45deg)}}
 
 .concern-section{margin-top:28px;padding-top:24px;border-top:1px solid var(--rule)}
 .bridge-marker{display:flex;align-items:center;gap:14px;margin:20px 0 10px;color:var(--muted);font-size:.78rem;font-weight:720;text-transform:uppercase;letter-spacing:.08em}
@@ -151,6 +173,10 @@
 @media(max-width:767px){
  .choice-grid,.sides-comparison,.checklist-grid,.table-arena,.deliverable-steps{grid-template-columns:1fr}
  .table-mat{padding:10px;border-radius:10px}
+ .seat-track{padding:8px 10px;gap:8px;font-size:.69rem;border-radius:12px}
+ .seat-node{white-space:normal;line-height:1.25;max-width:118px}
+ .seat-node:last-child{text-align:right}
+ .seat-rail{min-width:24px}
  .table-fulcrum{padding-block:4px}
  .table-fulcrum::before{top:50%;bottom:auto;left:0;right:0;width:100%;height:1px;transform:translateY(-50%)}
  .side-original{padding:16px 18px}

@@ -3,8 +3,10 @@ import Link from 'next/link'
 import {ArrowRight,ArrowLeftRight} from 'lucide-react'
 import {connection} from 'next/server'
 import {Action,Kicker,External} from '@/components/Common'
+import HeroStage from '@/components/HeroStage'
 import {Listing} from '@/components/Listing'
 import Pathways from '@/components/Pathways'
+import StoryObserver from '@/components/StoryObserver'
 import {meta} from '@/lib/site'
 import {sources,paths,type Item} from '@/lib/content'
 import {search,lookup,nowMs,status} from '@/lib/discovery'
@@ -25,6 +27,7 @@ export default async function Home(){
 
  return (
   <>
+   <StoryObserver/>
    <div className="wrap hero">
     <div className="hero-copy">
      <Kicker>Youth community · India</Kicker>
@@ -40,7 +43,7 @@ export default async function Home(){
      </div>
     </div>
 
-    <div className="hero-stage">
+    <HeroStage>
      <div className="hero-plate">
       <div className="hero-backdrop" aria-hidden="true"/>
       <Image
@@ -54,7 +57,7 @@ export default async function Home(){
       />
      </div>
      <p className="hero-caption-slip" aria-hidden="true">Open Table · Speak · Build · Lead · Meet</p>
-    </div>
+    </HeroStage>
 
     <nav className="philosophy-rail" aria-label="Experience principles">
      <Link href="/opportunities"><span className="philosophy-dot" aria-hidden="true"/>Discover opportunities</Link>
@@ -63,16 +66,21 @@ export default async function Home(){
     </nav>
    </div>
 
-   <section className="mint">
+   <section className="mint" data-story="table">
     <div className="wrap band">
      <Kicker>Find your place</Kicker>
      <h2>What would you like to do?</h2>
-     <p className="lead">Pick a starting point. You can change it any time.</p>
-     <Pathways options={paths.map(p=>({...p,name:lookup(p.slug)!.title}))}/>
+     <p className="lead">Take any seat around the table to explore a starting point. You can switch seats any time.</p>
+     <Pathways
+      options={paths.map(p=>{
+       const item=lookup(p.slug)!
+       return {...p,name:item.title,summary:item.summary,commitment:item.commitment}
+      })}
+     />
     </div>
    </section>
 
-   <section className="wrap band">
+   <section className="wrap band" data-story="discover">
     <Kicker>Discover</Kicker>
     <h2>Explore opportunities</h2>
     <p>
@@ -84,7 +92,7 @@ export default async function Home(){
     <Action href="/opportunities">View all opportunities</Action>
    </section>
 
-   <section className="pine pine-stage">
+   <section className="pine pine-stage" data-story="switch">
     <svg className="pine-arc" viewBox="0 0 400 400" aria-hidden="true">
      <circle cx="260" cy="200" r="185" fill="none" stroke="currentColor" strokeWidth="26"/>
      <circle cx="260" cy="200" r="120" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="8 10"/>
@@ -110,7 +118,7 @@ export default async function Home(){
     </div>
    </section>
 
-   <section id="evidence" className="wrap band split evidence-spread">
+   <section id="evidence" className="wrap band split evidence-spread" data-story="evidence">
     <div>
      <Kicker>Organiser report</Kicker>
      <h2>Two ways to think on your feet.</h2>
@@ -148,7 +156,7 @@ export default async function Home(){
     </article>
    </section>
 
-   <section id="work-together" className="wrap band ruled">
+   <section id="work-together" className="wrap band ruled" data-story="connect">
     <Kicker>Work together</Kicker>
     <h2>Bring a brief to the table.</h2>
     <div className="split collab">
@@ -181,7 +189,7 @@ export default async function Home(){
     </div>
    </section>
 
-   <section id="about" className="mint">
+   <section id="about" className="mint" data-story="about">
     <div className="wrap band split">
      <div>
       <Kicker>About InteractUp</Kicker>
