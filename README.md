@@ -18,8 +18,8 @@ Research and audit of the public InteractUp digital surface identified practical
 ## Core Functionality & Routes
 
 - **`/` (Homepage & Editorial Narrative):**
-  - **Immersive Hero (`components/HeroStage.tsx`):** Preserved `public/table.webp` worktable illustration inside an architectural `#F3EAD6` frame with multi-layer **CSS 3D perspective** (`perspective`, `rotateX`/`rotateY` pointer tilt enabled only on fine-pointer desktop devices), touch-compatible static layout on phones/tablets, zero LCP delay, and full `@media (prefers-reduced-motion: reduce)` suppression.
-  - **The Living Open Table (`components/Pathways.tsx`):** Interactive 4-seat spatial workspace around a CSS 3D tabletop plinth (`Speak` north, `Build` east, `Lead` south, `Meet` west) featuring **layered SVG** tabletop objects, a rotating directional compass needle, tactile yellow paper invitations with verified cadence summaries, dynamic destination links (`/opportunities/...`), mouse/touch/Tab/Arrow-key seat navigation, and a static `<noscript>` fallback.
+  - **Immersive Hero (`components/HeroStage.tsx`):** Preserved `public/table.webp` worktable illustration inside an architectural `#F3EAD6` frame with multi-layer **CSS 3D perspective** (`perspective`, `rotateX`/`rotateY` pointer tilt enabled only on fine-pointer desktop devices), a prominent **Take a seat** hero CTA linking directly to `#open-table`, touch-compatible static layout on phones/tablets, zero LCP delay, and `@media (prefers-reduced-motion: reduce)` suppression.
+  - **The Living Open Table (`components/TableDial.tsx`, `components/Pathways.tsx`, `app/table.css`):** The Living Open Table is an interactive dimensional tabletop instrument featuring four selectable quadrants, elevated illustrated tokens, a rotating brass compass and dynamic paper invitations that connect visitors with relevant opportunities (`Speak` north, `Build` east, `Lead` south, `Meet` west). Built using CSS 3D transforms, layered SVG (`mic`, `rocket`, `summit flag`, `conversation bubbles`), CSS perspective (`preserve-3d` with layered brass/walnut plinth rim), conic-gradient brass bearing details, custom quadrant selection geometry (`Math.atan2` vector hit testing and center click-to-advance), shortest-path compass rotation, native pointer interaction (plus fine-pointer quadrant hover preview), keyboard and touch accessibility (arrow-key roving focus, crisp `2×2` non-overlapping mobile layout down to `320px`), purposeful motion (`unfold`, `arrive`), reduced-motion fallbacks, and `<noscript>` static links.
   - **Interactive Storytelling (`components/StoryObserver.tsx`):** Lightweight native `IntersectionObserver` section arrivals (`Discover -> Experience -> Connect`) paired with a `3px` reading-progress bar, distinct per-section transitions (rotating `pine-arc`, quote card settle, evidence lift, meeting institutional panels, About starburst turn), and zero scroll hijacking.
 - **`/opportunities` (Directory):** GET-searchable, bookmarkable directory (`?q=...&goal=...&status=...`) with quick goal pills, explicit status separation (*Open now*, *Programmes*, *Check details*, *Past stages*), empty/recovery states, and browser Back support.
 - **`/opportunities/[slug]` (7 Detail Pages):** `/opportunities/fluency-sessions`, `/opportunities/startup-launchpad`, `/opportunities/mind-nutrients`, `/opportunities/professional-community`, `/opportunities/valuation-vanguard`, `/opportunities/great-debate`, and `/opportunities/committee-selection`, each enforcing verified provider links, conflict warnings, and past-stage safeguards.
@@ -28,7 +28,7 @@ Research and audit of the public InteractUp digital surface identified practical
 - **`/brands` (Brand & Sponsor Journey):** Asymmetric Collaboration Ledger separating published categories from open proposals, a 3-stage proposed deliverable example, transparent reporting limits, and a local-only brand enquiry builder.
 - **Unmatched URLs:** Real HTTP `404` (`app/not-found.tsx`) with recovery links.
 
-*(Rendering note: dimensional depth and motion use native **CSS 3D transforms**, **CSS perspective**, **layered SVG**, **IntersectionObserver**, and standard DOM interactions — without WebGL, Three.js, VR, or third-party animation engines.)*
+*(Rendering note: dimensional depth and interaction use CSS 3D transforms, layered SVG, CSS perspective, conic-gradient brass bearing details, custom quadrant selection geometry, shortest-path compass rotation, native pointer interaction, keyboard and touch accessibility, `IntersectionObserver`, and reduced-motion fallbacks — without Three.js, WebGL, or virtual reality.)*
 
 ## Technology Stack
 
@@ -45,6 +45,7 @@ app/
   layout.tsx                  # Root layout, local fonts, header, footer, expiry guard
   page.tsx                    # Editorial homepage
   globals.css                 # Design tokens, base typography, homepage & directory styles
+  table.css                   # Brass-and-wood TableDial, tokens, bearing & mobile 2x2 rules
   activities.css              # Switch Sides tabletop & Colleges/Brands enquiry styles
   opportunities/page.tsx      # GET search & filter directory
   opportunities/[slug]/page.tsx # 7 reviewed opportunity detail pages
@@ -57,7 +58,8 @@ components/
   Common.tsx                  # Mark, External, Contact, Action, Kicker
   HeroStage.tsx               # Fine-pointer desktop CSS 3D hero plate parallax
   Navigation.tsx              # Desktop/mobile navigation + tab expiry watcher
-  Pathways.tsx                # The Living Open Table 4-seat CSS 3D + SVG spatial pathways
+  TableDial.tsx               # Interactive dimensional tabletop instrument, tokens & brass dial
+  Pathways.tsx                # 4-seat Living Open Table state, shortest-path turn & invitations
   StoryObserver.tsx           # Scroll progress bar & IntersectionObserver story triggers
   Listing.tsx                 # Status badges & separated active/past rows
   SwitchSidesExercise.tsx     # Interactive 4-step tabletop perspective switcher
@@ -70,7 +72,8 @@ lib/
   site.ts                     # Canonical URL origin & navigation metadata
 tests/
   unit.test.ts                # 13 unit tests (integrity, clock rules, search, Switch Sides, drafts)
-  browser.spec.ts             # 27 Playwright + axe-core end-to-end, seat & viewport tests
+  table.spec.ts               # 6 TableDial viewport (320-1440px), turn math, hover & axe tests
+  browser.spec.ts             # 27 Playwright + axe-core end-to-end tests (+1 screenshot spec when SCREENSHOT_DIR is set)
 ```
 
 ## Installation, Local Development & Testing
@@ -82,7 +85,7 @@ npm run typecheck     # TypeScript strict check (tsc --noEmit)
 npm run lint          # ESLint check (eslint .)
 npm test              # 13 unit tests (tsx --test tests/unit.test.ts)
 npm run build         # Production build (next build --webpack)
-npm run test:browser  # 27 Playwright + axe-core checks against next start
+npm run test:browser  # 33 Playwright + axe-core checks (6 table.spec.ts + 27 browser.spec.ts; 34 with SCREENSHOT_DIR)
 npm run start         # Local production server (port 3000)
 ```
 
@@ -108,10 +111,10 @@ Deployed on Vercel using the Next.js framework preset (`npm run build`, Node.js 
 ## AI-Assisted Development & Asset Attribution
 
 - **AI-Assisted Workflow:**
-  - **ChatGPT:** Competition strategy, phased task specifications, and critical design reviews.
-  - **Codex (Codex Astra Extra High):** Phase 1 organizational research, Phase 2 creative/technical planning, initial Next.js scaffold, catalogue modeling, homepage, and directory foundation.
-  - **Antigravity (Gemini 4 Hydrogen High-Effort):** Remaining implementation (`/switch-sides`, `/colleges`, `/brands`, `PartnerEnquiry`), pre-existing lint/build/filter fixes, automated unit & Playwright suites, Phase 4 visual refinement, Neon review fixes, and production deployment.
-  - **Neon (Google AI Studio):** Independent multimodal screenshot-based creative critique (no direct repository edits).
+  - **ChatGPT:** Strategy, phased instructions, and critical evaluation.
+  - **Codex (Codex Astra Extra High):** Organizational research, creative direction, initial Next.js development, and the advanced `TableDial` tabletop instrument concept and implementation (`b5f13cf`).
+  - **Antigravity (Antigravity Hydrogen):** Functional completion (`/switch-sides`, `/colleges`, `/brands`, `PartnerEnquiry`), visual refinement, Neon review implementation, verification, deployment, and completion of Codex's unfinished `immersive-studio` implementation (`83c3421`: mobile overlap and wrapping fixes, plinth clearance, quadrant hover preview, and expanded automated checks).
+  - **Neon (Google AI Studio):** Independent screenshot-based creative review (no direct repository edits).
 - **Assets & Licenses:**
   - `public/table.webp` — Original AI-assisted editorial worktable illustration created during initial implementation (credited in footer as `Original AI-assisted illustration · 2026`; never framed as documentary event photography).
   - Font licenses preserved in `public/bricolage-grotesque-LICENSE.txt` and `public/inter-LICENSE.txt` (SIL OFL 1.1).
