@@ -102,6 +102,25 @@ test.describe('homepage, navigation and responsive overflow',()=>{
   await staticCtx.close()
  })
 
+ test('activates desktop hero perspective on fine pointers and triggers scroll story reveals',async ({page})=>{
+  await page.setViewportSize({width:1440,height:900})
+  await page.goto('/')
+  const stage=page.locator('.hero-stage')
+  await expect(stage).toHaveAttribute('data-pointer','enabled')
+  const box=await stage.boundingBox()
+  expect(box).not.toBeNull()
+  await page.mouse.move(box!.x+box!.width*0.85,box!.y+box!.height*0.25)
+  const px=await stage.evaluate(el=>getComputedStyle(el).getPropertyValue('--px').trim())
+  expect(Number(px)).toBeGreaterThan(0.2)
+
+  await page.locator('[data-story="switch"]').scrollIntoViewIfNeeded()
+  await expect(page.locator('[data-story="switch"]')).toHaveAttribute('data-in','true')
+  await page.locator('#work-together').scrollIntoViewIfNeeded()
+  await expect(page.locator('#work-together')).toHaveAttribute('data-in','true')
+  const progressTransform=await page.locator('.story-progress-bar span').evaluate(el=>el.style.transform)
+  expect(progressTransform).not.toBe('scaleX(0)')
+ })
+
  test('switches homepage goal preview and manages mobile menu keyboard focus',async ({page})=>{
   await page.setViewportSize({width:1440,height:900})
   await page.goto('/')

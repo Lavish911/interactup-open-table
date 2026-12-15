@@ -17,13 +17,18 @@ Research and audit of the public InteractUp digital surface identified practical
 
 ## Core Functionality & Routes
 
-- **`/` (Homepage):** Editorial hero with original table artwork (`public/table.webp`), interactive 4-goal task preview (*Speak*, *Build*, *Lead*, *Meet*), curated opportunities, Switch Sides invitation, sourced *TurnCoat* / *MockPress* report clipping, distinct *For colleges* and *For brands* pathways, About, and verified direct contact.
+- **`/` (Homepage & Editorial Narrative):**
+  - **Immersive Hero (`components/HeroStage.tsx`):** Preserved `public/table.webp` worktable illustration inside an architectural `#F3EAD6` frame with multi-layer **CSS 3D perspective** (`perspective`, `rotateX`/`rotateY` pointer tilt enabled only on fine-pointer desktop devices), touch-compatible static layout on phones/tablets, zero LCP delay, and full `@media (prefers-reduced-motion: reduce)` suppression.
+  - **The Living Open Table (`components/Pathways.tsx`):** Interactive 4-seat spatial workspace around a CSS 3D tabletop plinth (`Speak` north, `Build` east, `Lead` south, `Meet` west) featuring **layered SVG** tabletop objects, a rotating directional compass needle, tactile yellow paper invitations with verified cadence summaries, dynamic destination links (`/opportunities/...`), mouse/touch/Tab/Arrow-key seat navigation, and a static `<noscript>` fallback.
+  - **Interactive Storytelling (`components/StoryObserver.tsx`):** Lightweight native `IntersectionObserver` section arrivals (`Discover -> Experience -> Connect`) paired with a `3px` reading-progress bar, distinct per-section transitions (rotating `pine-arc`, quote card settle, evidence lift, meeting institutional panels, About starburst turn), and zero scroll hijacking.
 - **`/opportunities` (Directory):** GET-searchable, bookmarkable directory (`?q=...&goal=...&status=...`) with quick goal pills, explicit status separation (*Open now*, *Programmes*, *Check details*, *Past stages*), empty/recovery states, and browser Back support.
 - **`/opportunities/[slug]` (7 Detail Pages):** `/opportunities/fluency-sessions`, `/opportunities/startup-launchpad`, `/opportunities/mind-nutrients`, `/opportunities/professional-community`, `/opportunities/valuation-vanguard`, `/opportunities/great-debate`, and `/opportunities/committee-selection`, each enforcing verified provider links, conflict warnings, and past-stage safeguards.
-- **`/switch-sides` (Signature Experience):** Private, untimed 4-step tabletop perspective-switching exercise (*Topic A: Making room for beginners*, *Topic B: The first product test*). Features opposing-seat spotlighting, concern-driven practical revisions, Skip reflection, Back, Restart, keyboard accessibility, reduced-motion support, and a static `<noscript>` fallback — with zero scoring, recording, or persistence.
+- **`/switch-sides` (Signature Experience):** Private, untimed 4-step tabletop perspective-switching exercise (*Topic A: Making room for beginners*, *Topic B: The first product test*). Features an animated `seat-track` rail crossing across the fulcrum, CSS 3D perspective transition (`table-mat` swing without flipping readable text), Deep Pine opposing-seat spotlighting (`Now arguing`), concern-driven practical revisions, Skip reflection, Back, Restart, keyboard accessibility, reduced-motion support, and `<noscript>` fallback — with zero artificial scoring or personal data storage.
 - **`/colleges` (College Journey):** Separates published Campus Chapter and New Delhi Immersion offers (linking to InteractUp's official estimator) from a proposed discussion pilot, includes a printable `01–08` faculty checklist, and prepares local-only faculty enquiries.
 - **`/brands` (Brand & Sponsor Journey):** Asymmetric Collaboration Ledger separating published categories from open proposals, a 3-stage proposed deliverable example, transparent reporting limits, and a local-only brand enquiry builder.
 - **Unmatched URLs:** Real HTTP `404` (`app/not-found.tsx`) with recovery links.
+
+*(Rendering note: dimensional depth and motion use native **CSS 3D transforms**, **CSS perspective**, **layered SVG**, **IntersectionObserver**, and standard DOM interactions — without WebGL, Three.js, VR, or third-party animation engines.)*
 
 ## Technology Stack
 
@@ -50,8 +55,10 @@ app/
   robots.ts / sitemap.ts      # Prototype noindex robots & route sitemap
 components/
   Common.tsx                  # Mark, External, Contact, Action, Kicker
+  HeroStage.tsx               # Fine-pointer desktop CSS 3D hero plate parallax
   Navigation.tsx              # Desktop/mobile navigation + tab expiry watcher
-  Pathways.tsx                # Interactive 4-goal selector
+  Pathways.tsx                # The Living Open Table 4-seat CSS 3D + SVG spatial pathways
+  StoryObserver.tsx           # Scroll progress bar & IntersectionObserver story triggers
   Listing.tsx                 # Status badges & separated active/past rows
   SwitchSidesExercise.tsx     # Interactive 4-step tabletop perspective switcher
   PartnerEnquiry.tsx          # Local-only draft composer, validation & copy fallback
@@ -63,7 +70,7 @@ lib/
   site.ts                     # Canonical URL origin & navigation metadata
 tests/
   unit.test.ts                # 13 unit tests (integrity, clock rules, search, Switch Sides, drafts)
-  browser.spec.ts             # 25 Playwright + axe-core end-to-end & viewport tests
+  browser.spec.ts             # 27 Playwright + axe-core end-to-end, seat & viewport tests
 ```
 
 ## Installation, Local Development & Testing
@@ -75,7 +82,7 @@ npm run typecheck     # TypeScript strict check (tsc --noEmit)
 npm run lint          # ESLint check (eslint .)
 npm test              # 13 unit tests (tsx --test tests/unit.test.ts)
 npm run build         # Production build (next build --webpack)
-npm run test:browser  # 25 Playwright + axe-core checks against next start
+npm run test:browser  # 27 Playwright + axe-core checks against next start
 npm run start         # Local production server (port 3000)
 ```
 
