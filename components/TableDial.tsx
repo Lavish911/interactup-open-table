@@ -1,4 +1,4 @@
-import {useRef} from 'react'
+import {useRef,useState} from 'react'
 
 // Small screen-printed illustrations. Each sits on an independent depth plane.
 const pieces=[
@@ -26,9 +26,19 @@ const pieces=[
  </g>
 ]
 
+function quadrantFromPoint(box:DOMRect,clientX:number,clientY:number){
+ const dx=clientX-(box.left+box.width/2),dy=clientY-(box.top+box.height/2)
+ const distance=Math.hypot(dx,dy)/box.width
+ if(distance>.58)return null
+ if(distance<.15)return 'center' as const
+ return (Math.round(Math.atan2(dx,-dy)*2/Math.PI)+4)%4
+}
+
 export default function TableDial({selected,turn,choose}:{selected:number;turn:number;choose:(index:number)=>void}){
  const origin=useRef<{x:number;y:number}|null>(null)
- return <div className="table-centerpiece" aria-hidden="true">
+ const [hovered,setHovered]=useState<number|null>(null)
+
+ return <div className="table-centerpiece" aria-hidden="true" data-hovered-seat={hovered??undefined}>
   <div className="table-3d-plinth"
    onPointerDown={e=>{
     if(!e.isPrimary||e.button!==0)return
@@ -36,6 +46,12 @@ export default function TableDial({selected,turn,choose}:{selected:number;turn:n
     origin.current={x:box.left+box.width/2,y:box.top+box.height/2}
     e.currentTarget.setPointerCapture(e.pointerId)
    }}
+   onPointerMove={e=>{
+    if(e.pointerType!=='mouse')return
+    const q=quadrantFromPoint(e.currentTarget.getBoundingClientRect(),e.clientX,e.clientY)
+    setHovered(typeof q==='number'?q:(selected+1)%4)
+   }}
+   onPointerLeave={()=>setHovered(null)}
    onPointerCancel={()=>origin.current=null}
    onPointerUp={e=>{
     if(!e.isPrimary||!origin.current)return
@@ -49,13 +65,17 @@ export default function TableDial({selected,turn,choose}:{selected:number;turn:n
     <svg viewBox="0 0 400 400" className="felt">
      <circle cx="200" cy="200" r="186" fill="none" stroke="#ffdfa5" strokeWidth="2"/>
      <circle cx="200" cy="200" r="177" fill="none" stroke="#ffe6a7" strokeDasharray="2 7"/>
-     {[0,90,180,270].map((angle,i)=><g key={angle} transform={'rotate('+angle+' 200 200)'}>
-      <path d="M82 81A168 168 0 0 1 318 81L246 154A65 65 0 0 0 154 154Z" fill={i===selected?'#2a8877':'transparent'} className="quadrant"/>
-      <path d="M148 148 81 81" stroke="#ffefc680" strokeDasharray="4 5"/>
-      <path d="m200 19 6 9-6 9-6-9Z" fill="#ffda77"/>
-     </g>)}
+     {[0,90,180,270].map((angle,i)=>{
+      const active=i===selected
+      const isHover=hovered===i&&!active
+      return <g key={angle} transform={'rotate('+angle+' 200 200)'}>
+       <path d="M82 81A168 168 0 0 1 318 81L246 154A65 65 0 0 0 154 154Z" fill={active?'#2a8877':isHover?'#146b5c':'transparent'} className="quadrant"/>
+       <path d="M148 148 81 81" stroke="#ffefc680" strokeDasharray="4 5"/>
+       <path d="m200 19 6 9-6 9-6-9Z" fill={active?'#ffd265':'#ffda77aa'}/>
+      </g>
+     })}
     </svg>
-    {pieces.map((piece,i)=><svg key={i} viewBox="0 0 100 100" className={'token token-'+i+(selected===i?' raised':'')} stroke="#122b2a" strokeWidth="3.7" strokeLinejoin="round" strokeLinecap="round" fill="none">{piece}</svg>)}
+    {pieces.map((piece,i)=><svg key={i} viewBox="0 0 100 100" className={'token token-'+i+(selected===i?' raised':hovered===i?' peek':'')} stroke="#122b2a" strokeWidth="3.7" strokeLinejoin="round" strokeLinecap="round" fill="none">{piece}</svg>)}
     <div className="bearing">
      <svg className="needle" viewBox="0 0 100 100" style={{transform:'rotate('+turn*90+'deg)'}}>
       <path d="M50 1 63 50H37Z" fill="#dc4327"/><path d="M50 1V50H37Z" fill="#ff815b"/>
