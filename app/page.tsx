@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import {ArrowRight,ArrowLeftRight} from 'lucide-react'
+import {ArrowDown,ArrowRight,ArrowLeftRight} from 'lucide-react'
 import {connection} from 'next/server'
 import {Action,Kicker,External} from '@/components/Common'
 import HeroStage from '@/components/HeroStage'
@@ -36,7 +36,7 @@ export default async function Home(){
       need <span>company.<svg viewBox="0 0 340 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14Q136 -8 334 10Q338 11 333 14Q161 4 7 20Z" fill="currentColor"/></svg></span>
      </h1>
      <p className="lead">{intro}</p>
-     <Action href="/opportunities">Explore opportunities</Action>
+     <div className="hero-actions"><Action href="/opportunities">Explore opportunities</Action><a className="seat-link" href="#open-table">Take a seat <ArrowDown size={18} aria-hidden="true"/></a></div>
      <div className="actions partners">
       <Link href="/colleges">For colleges <ArrowRight size={17} aria-hidden="true"/></Link>
       <Link href="/brands">For brands <ArrowRight size={17} aria-hidden="true"/></Link>
@@ -66,11 +66,11 @@ export default async function Home(){
     </nav>
    </div>
 
-   <section className="mint" data-story="table">
+   <section className="mint" id="open-table" tabIndex={-1} data-story="table">
     <div className="wrap band">
      <Kicker>Find your place</Kicker>
      <h2>What would you like to do?</h2>
-     <p className="lead">Take any seat around the table to explore a starting point. You can switch seats any time.</p>
+     <p className="lead js-only">Choose a seat or tap an object on the table to find your first activity.</p>
      <Pathways
       options={paths.map(p=>{
        const item=lookup(p.slug)!

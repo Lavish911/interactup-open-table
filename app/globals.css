@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./table.css";
 @import "./activities.css";
 @theme{--color-paper:#fbf7ed;--color-ink:#142629;--color-pine:#00594f;--color-redpen:#b93220;--color-sun:#ffd265;--color-mint:#ddede5;--font-sans:var(--font-inter),Arial,sans-serif;--font-display:var(--font-bricolage),Arial,sans-serif}
 :root{--rule:#14262940;--muted:#465d5b;--green:var(--color-pine);--deep-pine:#00433d;--ink:var(--color-ink);--red:var(--color-redpen);--sun:var(--color-sun)}
@@ -106,18 +107,7 @@ header{border-bottom:1px solid var(--rule)}
 
 /* Goal pathways — The Living Open Table */
 .paths.living-table-wrap{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(0,.94fr);gap:36px;margin-top:32px;align-items:center}
-.living-table-arena{display:grid;grid-template-columns:minmax(0,1fr) 224px minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:". speak ." "meet table build" ". lead .";gap:20px 18px;align-items:center;justify-items:stretch}
 .spatial-seats{display:contents}
-.table-centerpiece{grid-area:table;display:grid;place-items:center;padding-block:4px}
-.table-3d-plinth{width:206px;height:206px;perspective:900px;display:grid;place-items:center}
-.table-surface{position:relative;width:192px;height:192px;border-radius:50%;transform-style:preserve-3d;transform:rotateX(var(--table-tilt-x,20deg)) rotateY(var(--table-tilt-y,0deg));box-shadow:0 12px 0 #003b34,0 24px 28px #14262926;transition:transform .38s cubic-bezier(.22,1,.36,1),box-shadow .38s cubic-bezier(.22,1,.36,1)}
-.table-svg{width:100%;height:100%;display:block}
-.table-object{transition:transform .24s cubic-bezier(.22,1,.36,1)}
-.table-needle{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;transform:rotate(var(--seat-angle,0deg));transition:transform .4s cubic-bezier(.22,1,.36,1);pointer-events:none;display:grid;place-items:center}
-.table-needle-tip{position:absolute;top:-19px;left:50%;width:0;height:0;margin-left:-6px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:14px solid var(--red)}
-.table-needle-core{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--ink);border:1.5px solid #14262938;box-shadow:0 2px 5px #1426292e}
-.table-label-chip{margin-top:16px;display:inline-block;font-size:.73rem;font-weight:750;text-transform:uppercase;letter-spacing:.08em;padding:4px 11px;border-radius:999px;background:var(--ink);color:#fff}
-
 .seat-speak{grid-area:speak}
 .seat-build{grid-area:build}
 .seat-lead{grid-area:lead}
@@ -233,16 +223,16 @@ dl{margin-bottom:16px}
  .wordmark{font-size:1.72rem}
  #links{gap:16px}
  .paths.living-table-wrap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
- .living-table-arena{grid-template-columns:minmax(0,1fr) 184px minmax(0,1fr);gap:10px 12px}
- .table-3d-plinth{width:176px;height:176px}
- .table-surface{width:166px;height:166px}
+
+
+
  .philosophy-rail{gap:6px 14px}
 }
 @media(max-width:959px){
  .paths.living-table-wrap{grid-template-columns:1fr;gap:24px}
- .living-table-arena{grid-template-columns:minmax(0,1fr) 204px minmax(0,1fr);gap:12px 14px}
- .table-3d-plinth{width:196px;height:196px}
- .table-surface{width:184px;height:184px}
+
+
+
  .task.invitation-card{min-height:auto}
 }
 @media(max-width:899px){
@@ -277,15 +267,15 @@ dl{margin-bottom:16px}
  .hero-plate{max-width:360px;padding:12px 12px 0}
  .hero-caption-slip{margin-top:-13px;margin-right:0;font-size:.73rem;padding:5px 11px}
  .philosophy-rail{margin-top:4px;padding-top:14px;gap:6px 14px}
- .living-table-arena{display:block}
- .table-centerpiece{margin-bottom:16px}
- .table-3d-plinth{width:146px;height:146px}
- .table-surface{width:138px;height:138px}
- .table-needle{width:40px;height:40px;margin:-20px 0 0 -20px}
- .table-needle-tip{top:-14px}
- .table-needle-core{width:28px;height:28px}
- .spatial-seats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
- .seat-speak,.seat-build,.seat-lead,.seat-meet{grid-area:auto}
+
+
+
+
+
+
+
+
+
  .paths.living-table-wrap{margin-top:22px}
  .symbol{width:38px;height:38px}
  .rows a{position:relative;grid-template-columns:1fr;padding:22px 0;gap:6px}
