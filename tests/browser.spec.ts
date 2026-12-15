@@ -159,6 +159,9 @@ test.describe('Switch Sides interactive journey',()=>{
   // Run Topic A path 1: Reserve one meeting -> Separated
   await page.getByRole('radio',{name:/Reserve one meeting/i}).check()
   await page.getByRole('button',{name:/Consider my choice/i}).click()
+  await expect(page.locator('.exercise-compact-bar')).toContainText('Private practice. Nothing saved or scored.')
+  await expect(page.locator('h1')).toHaveCount(1)
+  await expect(page.locator('.waiting-seat')).toContainText('Keep every meeting mixed')
   await expect(page.locator('.first-choice-box')).toContainText('What would help a first-time visitor take part?')
   await page.getByRole('button',{name:/Switch sides/i}).click()
 
@@ -210,6 +213,12 @@ test.describe('Colleges and Brands partner enquiry journeys',()=>{
 
   // Invalid format fallback -> chapter
   await page.goto('/colleges?format=bogus#enquiry')
+  const collegeActivities=await page.locator('ul.rows h3').allTextContents()
+  expect(collegeActivities).toEqual([
+   'Facilitate opposing views',
+   'Test an assumption with peers',
+   'Take a committee responsibility'
+  ])
   await expect(page.getByLabel('Choose collaboration format')).toHaveValue('chapter')
   await expect(page.getByLabel('Prepared enquiry draft (read-only)')).toContainText('campus chapter')
 

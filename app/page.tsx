@@ -26,7 +26,7 @@ export default async function Home(){
  return (
   <>
    <div className="wrap hero">
-    <div>
+    <div className="hero-copy">
      <Kicker>Youth community · India</Kicker>
      <h1>
       Good ideas<br/>
@@ -38,26 +38,29 @@ export default async function Home(){
       <Link href="/colleges">For colleges <ArrowRight size={17} aria-hidden="true"/></Link>
       <Link href="/brands">For brands <ArrowRight size={17} aria-hidden="true"/></Link>
      </div>
-     <div className="philosophy-rail" aria-label="Experience principles">
-      <Link href="/opportunities"><span className="philosophy-dot" aria-hidden="true"/>Discover programmes</Link>
-      <Link href="/switch-sides"><span className="philosophy-dot" aria-hidden="true"/>Experience Switch Sides</Link>
-      <Link href="#work-together"><span className="philosophy-dot" aria-hidden="true"/>Connect on campus or briefs</Link>
-     </div>
     </div>
 
     <div className="hero-stage">
-     <div className="hero-backdrop" aria-hidden="true"/>
-     <Image
-      className="table-art"
-      src="/table.webp"
-      alt="Three young collaborators sharing sketches and notes around a green worktable."
-      width={1220}
-      height={915}
-      sizes="(max-width: 720px) 92vw, 590px"
-      priority
-     />
-     <p className="hero-caption-slip" aria-hidden="true">At the Open Table · Speak · Build · Lead · Meet</p>
+     <div className="hero-plate">
+      <div className="hero-backdrop" aria-hidden="true"/>
+      <Image
+       className="table-art"
+       src="/table.webp"
+       alt="Three young collaborators sharing sketches and notes around a green worktable."
+       width={1220}
+       height={915}
+       sizes="(max-width: 720px) 84vw, (max-width: 1080px) 46vw, 570px"
+       priority
+      />
+     </div>
+     <p className="hero-caption-slip" aria-hidden="true">Open Table · Speak · Build · Lead · Meet</p>
     </div>
+
+    <nav className="philosophy-rail" aria-label="Experience principles">
+     <Link href="/opportunities"><span className="philosophy-dot" aria-hidden="true"/>Discover opportunities</Link>
+     <Link href="/switch-sides"><span className="philosophy-dot" aria-hidden="true"/>Try Switch Sides</Link>
+     <Link href="#work-together"><span className="philosophy-dot" aria-hidden="true"/>Partner with us</Link>
+    </nav>
    </div>
 
    <section className="mint">
@@ -72,7 +75,11 @@ export default async function Home(){
    <section className="wrap band">
     <Kicker>Discover</Kicker>
     <h2>Explore opportunities</h2>
-    <p>{!opening&&'No openings are confirmed right now. '}Explore these programmes and check the next intake with InteractUp.</p>
+    <p>
+     {opening
+      ?'Explore confirmed openings alongside InteractUp’s continuing programmes and activity archive. Check eligibility and dates directly on each listing.'
+      :'Explore InteractUp’s programmes, past activities and opportunities for your next step. Current registration availability is unconfirmed — check directly with InteractUp.'}
+    </p>
     <Listing items={picks} now={now}/>
     <Action href="/opportunities">View all opportunities</Action>
    </section>
@@ -103,18 +110,21 @@ export default async function Home(){
     </div>
    </section>
 
-   <section id="evidence" className="wrap band split">
+   <section id="evidence" className="wrap band split evidence-spread">
     <div>
-     <Kicker>Organiser report · Source checked 15 Dec 2026</Kicker>
+     <Kicker>Organiser report</Kicker>
      <h2>Two ways to think on your feet.</h2>
      <p>
       Listings show what was advertised; organiser reports document how formats actually ran. Inspect both before deciding what fits your goals.
+     </p>
+     <p className="small">
+      Source: InteractUp LinkedIn results post · Source checked 15 December 2026 IST (check date is not the event date).
      </p>
     </div>
     <article className="evidence-clipping">
      <div className="clipping-header">
       <span className="badge programme">Reported format evidence</span>
-      <span className="clipping-stamp">Checked 15 Dec 2026</span>
+      <span className="clipping-stamp">Source checked 15 Dec 2026</span>
      </div>
      <p>
       In its LinkedIn results post, InteractUp reports on <strong>TurnCoat</strong> and <strong>MockPress</strong> — two speaking formats built around thinking under pressure.

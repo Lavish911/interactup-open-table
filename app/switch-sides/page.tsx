@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import {Action,External,Kicker} from '@/components/Common'
+import {Action} from '@/components/Common'
 import SwitchSidesExercise from '@/components/SwitchSidesExercise'
 import {sources} from '@/lib/content'
 import {meta} from '@/lib/site'
@@ -14,25 +14,20 @@ export const metadata=meta(
 export default function SwitchSidesPage(){
  const topicA=switchSidesTopics[0]
  return (
-  <div className="wrap band">
-   <div className="exercise-header">
-    <Kicker>Practice exercise · Inspired by InteractUp</Kicker>
-    <h1>Switch Sides</h1>
-    <p className="lead">Choose a position. Give the other side a fair hearing. See what you would change.</p>
-    <p className="disclosure-note">
-     Original practice exercise inspired by InteractUp’s speaking activities (such as TurnCoat and The Great Debate). Your choices stay on this page. No sign-up, recording or score.
-    </p>
-    <div className="actions">
-     <Link className="inline-link" href="/opportunities">Browse opportunities</Link>
-     <External href={sources.speak}>Read the TurnCoat report</External>
-    </div>
-   </div>
-
+  <div className="wrap band exercise-page">
    <div className="js-only">
-    <SwitchSidesExercise/>
+    <SwitchSidesExercise speakSource={sources.speak}/>
    </div>
 
    <noscript>
+    <div className="exercise-header">
+     <p className="kicker">Practice exercise · Inspired by InteractUp</p>
+     <h1>Switch Sides</h1>
+     <p className="lead">Choose a position. Give the other side a fair hearing. See what you would change.</p>
+     <p className="disclosure-note">
+      Original practice exercise inspired by InteractUp’s speaking activities (such as TurnCoat and The Great Debate). Your choices stay on this page. No sign-up, recording or score.
+     </p>
+    </div>
     <section className="panel mt-8" aria-label="Static practice version">
      <p className="eyebrow">Interactive script unavailable · Readable exercise</p>
      <h2>{topicA.title}: {topicA.motion}</h2>

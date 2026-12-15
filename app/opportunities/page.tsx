@@ -41,8 +41,12 @@ export default async function Directory({searchParams}:{searchParams:Promise<Par
   <div className="wrap band">
    <Kicker>Discover · InteractUp</Kicker>
    <h1>Explore opportunities</h1>
-   <p className="lead">Find a programme, check a deadline or see what a previous challenge involved.</p>
-   <p>{!hasOpen&&<strong>No openings are confirmed right now. </strong>}Programmes describe ongoing formats. Check intake dates before applying.</p>
+   <p className="lead">Explore InteractUp’s ongoing programmes, check listings and past activity stages.</p>
+   <p>
+    {hasOpen
+     ?'Confirmed openings appear alongside ongoing programmes below — check eligibility and dates directly on each listing.'
+     :'Current registration availability is unconfirmed — verify intake dates directly with InteractUp before applying.'}
+   </p>
 
    <nav aria-label="Quick goal filters" className="goal-tabs">
     <Link
@@ -86,8 +90,10 @@ export default async function Directory({searchParams}:{searchParams:Promise<Par
       {Object.entries(states).map(([key,name])=><option value={key} key={key}>{name}</option>)}
      </select>
     </div>
-    <button type="submit" className="button"><Search size={18} aria-hidden="true"/> Apply filters</button>
-    <Link className="inline-link" href="/opportunities">Clear all</Link>
+    <div className="filter-actions">
+     <button type="submit" className="button"><Search size={18} aria-hidden="true"/> Apply filters</button>
+     <Link className="inline-link" href="/opportunities">Clear all</Link>
+    </div>
     <p id="q-hint" className="small filter-hint">Search titles and topics. Avoid entering personal details.</p>
    </form>
 

@@ -66,8 +66,16 @@ npm run start         # next start (default port 3000)
 
 ## Known Limitations & Deployment Status
 
-- Not yet deployed to a public production hosting URL (only built and verified locally in this phase).
+- Not yet deployed to a public production hosting URL (verified locally as a clean release candidate ready for GitHub + Vercel deployment).
 - No real backend, CRM, database, or server-side enquiry submission; partner drafts are assembled in browser memory for manual copy/paste into InteractUp's public WhatsApp channel.
-- Verified locally in Google Chrome (`13.8.0` Lighthouse Desktop Perf `100` / A11y `100` / BP `100`; Mobile Perf `81` / A11y `100` / BP `100` on `/`, Perf `82` / A11y `100` on `/switch-sides`), Microsoft Edge (`200` OK across primary routes), `@axe-core/playwright`, and `320px–1440px` + `200%` zoom layouts. Physical mobile device testing, Safari/Firefox cross-engine passes, and screen-reader (NVDA/VoiceOver) manual sweeps remain recommended prior to final submission.
+- Verified locally after final visual refinement:
+  - `npm run typecheck`: `0` errors
+  - `npm run lint`: `0` errors, `0` warnings
+  - `npm test`: `13/13` unit tests passing
+  - `npm run build`: clean production `next build --webpack`
+  - `npm run test:browser`: `25/25` Playwright + `@axe-core/playwright` tests passing (`0` WCAG 2.1 A/AA violations across all 12 routes + Switch Sides Step 3 spotlight; `0` horizontal overflow at `320px`, `360px`, `390px`, `768px`, `1024px`, `1440px`)
+  - `200%` zoom (`640px` CSS width) & Microsoft Edge: `0px` overflow and HTTP `200` on tested primary routes
+  - Lighthouse `13.8.0` on `127.0.0.1:3000` (run on final `/` and `/switch-sides` bundle): `/` Desktop Perf `99` / A11y `100` / BP `100` / SEO `69` (`noindex`, `LCP 0.5 s`, `CLS 0.001`); `/` Mobile Perf `83` / A11y `100` / BP `100` / SEO `69` (`LCP 2.0 s`, `CLS 0`); `/switch-sides` Mobile Perf `84` / A11y `100` / BP `100` / SEO `66` (`LCP 1.0 s`, `CLS 0`).
+- Physical smartphone touch testing, Safari/Firefox cross-engine runs, and manual screen-reader (NVDA/VoiceOver) sweeps remain recommended post-deployment.
 - All prototype pages include `robots: { index: false, follow: true }` until adopted (intentionally lowering Lighthouse SEO category scores to `66–69`).
-- Independent creative review package prepared outside the repo at `../neon-review/`.
+- Comparative screenshots (`before/`, `after/`, `final/`) and the Neon creative review archive are stored outside the repo at `../neon-review/`.

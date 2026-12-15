@@ -1,7 +1,7 @@
 'use client'
 import {useState} from 'react'
 import Link from 'next/link'
-import {ArrowRight,Mic,Lightbulb,Flag,Users} from 'lucide-react'
+import {ArrowRight,Check,Mic,Lightbulb,Flag,Users} from 'lucide-react'
 
 type Path={goal:string;slug:string;task:string;title:string;name:string}
 const icons=[Mic,Lightbulb,Flag,Users]
@@ -14,11 +14,14 @@ export default function Pathways({options}:{options:Path[]}){
    <div className="options js-only">
     {options.map(({goal,title},i)=>{
      const Icon=icons[i]
+     const active=selected===i
      return (
-      <button type="button" key={goal} aria-pressed={selected===i} onClick={()=>select(i)}>
+      <button type="button" key={goal} aria-pressed={active} onClick={()=>select(i)}>
        <div className="options-head">
         <span className="symbol"><Icon size={21} aria-hidden="true"/></span>
-        <span className="options-num">0{i+1}</span>
+        <span className="options-num">
+         {active&&<Check size={13} aria-hidden="true"/>} 0{i+1}
+        </span>
        </div>
        <strong>{goal}</strong>
        <span>{title}</span>

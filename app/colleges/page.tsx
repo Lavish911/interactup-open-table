@@ -114,21 +114,21 @@ export default async function CollegesPage({searchParams}:{searchParams:Promise<
       </Link>
      </li>
      <li>
-      <Link href="/opportunities/committee-selection">
-       <div><span className="badge past">Past stage · Ended 12 Dec 2026</span></div>
-       <div>
-        <h3>Take a committee responsibility</h3>
-        <p>Inspect how National Core Committee selection structured student volunteer pitches and responsibilities.</p>
-       </div>
-       <ArrowRight className="row-arrow" aria-hidden="true"/>
-      </Link>
-     </li>
-     <li>
       <Link href="/opportunities/startup-launchpad">
        <div><span className="badge programme">Ongoing format</span></div>
        <div>
         <h3>Test an assumption with peers</h3>
         <p>Review Startup Launchpad to see how student founders frame early ideas for peer feedback.</p>
+       </div>
+       <ArrowRight className="row-arrow" aria-hidden="true"/>
+      </Link>
+     </li>
+     <li>
+      <Link href="/opportunities/committee-selection">
+       <div><span className="badge past">Past stage · 12 Dec 2026</span></div>
+       <div>
+        <h3>Take a committee responsibility</h3>
+        <p>Historical reference from National Core Committee selection showing how volunteer pitches were structured.</p>
        </div>
        <ArrowRight className="row-arrow" aria-hidden="true"/>
       </Link>

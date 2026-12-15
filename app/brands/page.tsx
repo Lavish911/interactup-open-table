@@ -35,21 +35,21 @@ export default async function BrandsPage({searchParams}:{searchParams:Promise<Pa
       See an example brief (Valuation Vanguard)
      </Link>
     </div>
-    <div className="partner-strip" aria-label="Brand collaboration boundaries">
-     <span>No fixed sponsorship tiers</span>
-     <span>No participant data sales</span>
+    <div className="partner-strip" aria-label="Brand collaboration overview">
      <span>Clear student learning benefit</span>
+     <span>Scoped challenge or field project</span>
      <span>Direct terms agreed with InteractUp</span>
+     <span>Transparent output &amp; reporting</span>
     </div>
     <p className="small mt-4">
-     Valuation Vanguard is linked solely as a company-analysis learning example — it implies no commercial sponsor relationship. Source checked {dateText(checked)}.
+     Valuation Vanguard is linked solely as a company-analysis learning example — it implies no commercial sponsor relationship. No fixed sponsorship tiers or participant data sales apply. Source checked {dateText(checked)}.
     </p>
    </div>
 
    <section className="mint">
     <div className="wrap band">
-     <Kicker>Collaboration ledger</Kicker>
-     <h2>Published activity categories vs. open proposals</h2>
+     <Kicker>Collaboration scope</Kicker>
+     <h2>Compare collaboration formats</h2>
      <p className="lead">
       InteractUp’s public site advertises challenge and field-project categories. Specific briefs, sponsorship terms and deliverables require direct agreement.
      </p>
