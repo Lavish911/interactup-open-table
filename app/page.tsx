@@ -38,16 +38,26 @@ export default async function Home(){
       <Link href="/colleges">For colleges <ArrowRight size={17} aria-hidden="true"/></Link>
       <Link href="/brands">For brands <ArrowRight size={17} aria-hidden="true"/></Link>
      </div>
+     <div className="philosophy-rail" aria-label="Experience principles">
+      <Link href="/opportunities"><span className="philosophy-dot" aria-hidden="true"/>Discover programmes</Link>
+      <Link href="/switch-sides"><span className="philosophy-dot" aria-hidden="true"/>Experience Switch Sides</Link>
+      <Link href="#work-together"><span className="philosophy-dot" aria-hidden="true"/>Connect on campus or briefs</Link>
+     </div>
     </div>
-    <Image
-     className="table-art"
-     src="/table.webp"
-     alt="Three young collaborators sharing sketches and notes around a green worktable."
-     width={1220}
-     height={915}
-     unoptimized
-     priority
-    />
+
+    <div className="hero-stage">
+     <div className="hero-backdrop" aria-hidden="true"/>
+     <Image
+      className="table-art"
+      src="/table.webp"
+      alt="Three young collaborators sharing sketches and notes around a green worktable."
+      width={1220}
+      height={915}
+      sizes="(max-width: 720px) 92vw, 590px"
+      priority
+     />
+     <p className="hero-caption-slip" aria-hidden="true">At the Open Table · Speak · Build · Lead · Meet</p>
+    </div>
    </div>
 
    <section className="mint">
@@ -67,19 +77,27 @@ export default async function Home(){
     <Action href="/opportunities">View all opportunities</Action>
    </section>
 
-   <section className="pine">
+   <section className="pine pine-stage">
+    <svg className="pine-arc" viewBox="0 0 400 400" aria-hidden="true">
+     <circle cx="260" cy="200" r="185" fill="none" stroke="currentColor" strokeWidth="26"/>
+     <circle cx="260" cy="200" r="120" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="8 10"/>
+    </svg>
     <div className="wrap band split">
      <div>
       <Kicker>Switch Sides</Kicker>
       <h2>Could you argue the other side?</h2>
-      <p>Try a private exercise inspired by InteractUp’s speaking activities. No microphone, timer or score.</p>
+      <p>Take a seat across the table in a private exercise inspired by InteractUp’s speaking activities. Choose a view, swap perspectives and spot a practical compromise — no microphone, timer or score.</p>
       <div className="actions">
        <Action variant="sun" href="/switch-sides">Try Switch Sides</Action>
        <Link className="inline-link on-dark" href="/#evidence">See a reported activity</Link>
       </div>
      </div>
      <blockquote>
-      <ArrowLeftRight size={44} aria-hidden="true"/>
+      <div className="quote-seats" aria-hidden="true">
+       <span>Seat A · Reserve one</span>
+       <ArrowLeftRight size={28}/>
+       <span>Seat B · Keep mixed</span>
+      </div>
       Should a campus club reserve one meeting a month for complete beginners?
      </blockquote>
     </div>
@@ -89,28 +107,65 @@ export default async function Home(){
     <div>
      <Kicker>Organiser report · Source checked 15 Dec 2026</Kicker>
      <h2>Two ways to think on your feet.</h2>
+     <p>
+      Listings show what was advertised; organiser reports document how formats actually ran. Inspect both before deciding what fits your goals.
+     </p>
     </div>
-    <div>
-     <p className="lead">In its results post, InteractUp reports on TurnCoat and MockPress. One asks speakers to change sides. The other puts them in a press conference.</p>
-     <div className="actions">
+    <article className="evidence-clipping">
+     <div className="clipping-header">
+      <span className="badge programme">Reported format evidence</span>
+      <span className="clipping-stamp">Checked 15 Dec 2026</span>
+     </div>
+     <p>
+      In its LinkedIn results post, InteractUp reports on <strong>TurnCoat</strong> and <strong>MockPress</strong> — two speaking formats built around thinking under pressure.
+     </p>
+     <div className="clipping-formats">
+      <div>
+       <h3>TurnCoat</h3>
+       <p>Speakers defend an initial position, then switch sides cleanly when prompted.</p>
+      </div>
+      <div>
+       <h3>MockPress</h3>
+       <p>Participants respond concisely to unscripted questions in a mock press conference.</p>
+      </div>
+     </div>
+     <div className="actions mt-6">
       <External href={sources.speak}>Read InteractUp’s report on LinkedIn</External>
+     </div>
+     <div className="evidence-archive-note">
       <Link className="inline-link" href="/opportunities/great-debate">Scheduled event · The Great Debate (13 Dec 2026)</Link>
      </div>
-    </div>
+    </article>
    </section>
 
-   <section className="wrap band ruled">
+   <section id="work-together" className="wrap band ruled">
     <Kicker>Work together</Kicker>
     <h2>Bring a brief to the table.</h2>
     <div className="split collab">
      <article>
-      <h3>For colleges</h3>
-      <p>What would your students practise? Compare a campus chapter, a Delhi immersion and a proposed discussion.</p>
+      <div>
+       <p className="eyebrow">For academic institutions</p>
+       <h3>For colleges</h3>
+       <p>What would your students practise? Compare a campus chapter, the New Delhi immersion and a proposed discussion.</p>
+       <ul className="collab-points">
+        <li>Compare published chapter &amp; Delhi immersion offers</li>
+        <li>Inspect TurnCoat evidence &amp; a printable faculty checklist</li>
+        <li>Prepare a local, reviewable faculty enquiry draft</li>
+       </ul>
+      </div>
       <Action href="/colleges">Explore college collaborations</Action>
      </article>
      <article>
-      <h3>For brands</h3>
-      <p>Turn a real question into a student challenge. Decide what participants will learn and how you’ll give feedback.</p>
+      <div>
+       <p className="eyebrow">For brands &amp; employers</p>
+       <h3>For brands</h3>
+       <p>Turn a real question into a student challenge. Decide what participants will learn and how you’ll give feedback.</p>
+       <ul className="collab-points">
+        <li>Scope a student case challenge or supervised field project</li>
+        <li>Separate published categories from open sponsorship terms</li>
+        <li>Define participant benefit &amp; responsible reporting upfront</li>
+       </ul>
+      </div>
       <Action href="/brands">Explore brand collaborations</Action>
      </article>
     </div>

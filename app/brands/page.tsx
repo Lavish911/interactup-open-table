@@ -35,6 +35,12 @@ export default async function BrandsPage({searchParams}:{searchParams:Promise<Pa
       See an example brief (Valuation Vanguard)
      </Link>
     </div>
+    <div className="partner-strip" aria-label="Brand collaboration boundaries">
+     <span>No fixed sponsorship tiers</span>
+     <span>No participant data sales</span>
+     <span>Clear student learning benefit</span>
+     <span>Direct terms agreed with InteractUp</span>
+    </div>
     <p className="small mt-4">
      Valuation Vanguard is linked solely as a company-analysis learning example — it implies no commercial sponsor relationship. Source checked {dateText(checked)}.
     </p>
@@ -42,31 +48,35 @@ export default async function BrandsPage({searchParams}:{searchParams:Promise<Pa
 
    <section className="mint">
     <div className="wrap band">
-     <Kicker>Collaboration scope</Kicker>
+     <Kicker>Collaboration ledger</Kicker>
      <h2>Published activity categories vs. open proposals</h2>
      <p className="lead">
       InteractUp’s public site advertises challenge and field-project categories. Specific briefs, sponsorship terms and deliverables require direct agreement.
      </p>
 
-     <div className="compare-grid">
+     <div className="scope-ledger">
       {brandFormats.map(item=>(
-       <article key={item.key} className="compare-card">
+       <article key={item.key} className={'ledger-row'+(item.status==='Proposed conversation'?' is-proposed':'')}>
         <div>
          <span className={'badge '+(item.status==='Published category'?'programme':'check')}>{item.status}</span>
          <h3>{item.label.replace(/\s*\(.*\)$/,'')}</h3>
-         <p><strong>Published basis:</strong> {
-          item.key==='challenge'
-           ?'InteractUp lists managed competitions and structured case challenges on its public site.'
-           :item.key==='project'
-            ?'InteractUp lists market research, campus awareness and past audit categories.'
-            :'The Nexus hackathon brief invites partner-relevant ideas; no verified sponsorship tiers or fixed fees were published.'
-         }</p>
-         <p><strong>Proposed conversation:</strong> {item.summary}</p>
-        </div>
-        <div className="mt-4">
          <Link className="inline-link" href={`/brands?format=${item.key}#enquiry`}>
           Select this format in enquiry
          </Link>
+        </div>
+        <div>
+         <p className="ledger-col-label">Published basis</p>
+         <p>
+          {item.key==='challenge'
+           ?'InteractUp lists managed competitions and structured case challenges on its public site.'
+           :item.key==='project'
+            ?'InteractUp lists market research, campus awareness and past audit categories.'
+            :'The Nexus hackathon brief invites partner-relevant ideas; no verified sponsorship tiers or fixed fees were published.'}
+         </p>
+        </div>
+        <div>
+         <p className="ledger-col-label">Proposed conversation</p>
+         <p>{item.summary}</p>
         </div>
        </article>
       ))}
@@ -78,13 +88,27 @@ export default async function BrandsPage({searchParams}:{searchParams:Promise<Pa
     <Kicker>Proposed output &amp; safeguards</Kicker>
     <h2>Responsible reporting and clear limits</h2>
     <div className="split">
-     <article className="panel">
-      <p className="eyebrow">Example proposed output</p>
+     <article className="deliverable-mockup">
+      <p className="eyebrow">Proposed output example</p>
       <h3>Structured presentation with mentor review</h3>
       <p>
-       For a scoped challenge, a team might agree on a short student presentation or decision memo followed by written reviewer feedback — giving students portfolio-ready work while keeping expectations realistic.
+       For a scoped challenge, a partner team and InteractUp might structure the student experience into three clear stages:
       </p>
-      <p className="small">No client endorsement, guaranteed participant count or commercial outcome is implied.</p>
+      <div className="deliverable-steps">
+       <div className="deliverable-step">
+        <strong>01 · Brief</strong>
+        <span>One bounded question and evaluation rubric</span>
+       </div>
+       <div className="deliverable-step">
+        <strong>02 · Work</strong>
+        <span>Short student presentation or decision memo</span>
+       </div>
+       <div className="deliverable-step">
+        <strong>03 · Review</strong>
+        <span>Written mentor notes students can cite</span>
+       </div>
+      </div>
+      <p className="small">Illustrative proposal only. No client endorsement, guaranteed participant count or commercial outcome is implied.</p>
      </article>
      <article>
       <h3>What remains open before any agreement</h3>

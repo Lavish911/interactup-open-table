@@ -66,8 +66,13 @@ export default async function Opportunity({params}:Props){
      )}
     </section>
 
-    <section className="panel">
-     <Badge item={i} now={now}/>
+    <section className={'panel'+(past?' is-past':'')}>
+     <div className="panel-head">
+      <Badge item={i} now={now}/>
+      <span className="eyebrow">
+       {past?'Archived reference':itemStatus==='check'?'Provider confirmation needed':'Ongoing programme'}
+      </span>
+     </div>
      <h2>{past?'Looking ahead':'Before you start'}</h2>
      <p>{i.note}</p>
 

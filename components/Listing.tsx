@@ -1,11 +1,20 @@
 import Link from 'next/link'
-import {ArrowRight} from 'lucide-react'
+import {AlertCircle,ArrowRight,CalendarClock,CheckCircle2,Clock3} from 'lucide-react'
 import {type Item} from '@/lib/content'
 import {status,states,dateText,detail} from '@/lib/discovery'
 
 export function Badge({item,now}:{item:Item;now:number}){
  const s=status(item,now)
- return <span className={'badge '+s}>{s==='programme'?'Programme':s==='past'?item.past:states[s]}</span>
+ return (
+  <span className={'badge '+s}>
+   {s==='open'||s==='programme'
+    ?<CheckCircle2 size={14} aria-hidden="true"/>
+    :s==='check'
+     ?<AlertCircle size={14} aria-hidden="true"/>
+     :<Clock3 size={14} aria-hidden="true"/>}
+   {s==='programme'?'Programme':s==='past'?item.past:states[s]}
+  </span>
+ )
 }
 
 function Rows({items,now}:{items:Item[];now:number}){
@@ -21,7 +30,12 @@ function Rows({items,now}:{items:Item[];now:number}){
       <div>
        <h3>{i.title}</h3>
        <p>{i.summary}</p>
-       {i.cutoff&&<p className="small tabular">{i.when} · {dateText(i.cutoff)}</p>}
+       {i.cutoff&&(
+        <p className="small tabular inline-flex items-center gap-1.5">
+         <CalendarClock size={14} aria-hidden="true"/>
+         {i.when} · {dateText(i.cutoff)}
+        </p>
+       )}
       </div>
       <ArrowRight className="row-arrow" aria-hidden="true"/>
      </Link>
@@ -38,8 +52,8 @@ export function Listing({items,now}:{items:Item[];now:number}){
   <>
    {active.length>0&&<Rows items={active} now={now}/>}
    {past.length>0&&(
-    <div className={active.length>0?'past-group':''}>
-     {active.length>0&&<p className="eyebrow past-divider">Past stages · Archived for reference</p>}
+    <div className="past-group">
+     <p className="eyebrow past-divider">Past stages · Archived for reference</p>
      <Rows items={past} now={now}/>
     </div>
    )}

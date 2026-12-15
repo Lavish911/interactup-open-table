@@ -24,7 +24,7 @@ export default function SwitchSidesPage(){
     </p>
     <div className="actions">
      <Link className="inline-link" href="/opportunities">Browse opportunities</Link>
-     <External href={sources.speak}>Read InteractUp’s TurnCoat report on LinkedIn</External>
+     <External href={sources.speak}>Read the TurnCoat report</External>
     </div>
    </div>
 

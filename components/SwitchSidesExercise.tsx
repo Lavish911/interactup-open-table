@@ -1,7 +1,7 @@
 'use client'
 import {useEffect,useId,useRef,useState} from 'react'
 import Link from 'next/link'
-import {ArrowLeft,ArrowLeftRight,ArrowRight,Check,RotateCcw} from 'lucide-react'
+import {ArrowLeft,ArrowLeftRight,ArrowRight,Check,RotateCcw,Sparkles} from 'lucide-react'
 import {
  advanceExercise,
  getConcern,
@@ -38,7 +38,6 @@ export default function SwitchSidesExercise(){
  const {chosen,opposing}=getPositions(topic,state.positionId)
  const concern=getConcern(chosen,state.concernId)
 
- // Repair invalid state defensively by jumping to first incomplete stage.
  const effectiveStage:ExerciseStage=
   state.stage!=='topic'&&state.stage!=='choose'&&!chosen
    ?'choose'
@@ -106,7 +105,10 @@ export default function SwitchSidesExercise(){
 
    {effectiveStage!=='topic'&&(
     <div className="motion-banner">
-     <p className="eyebrow">Question on the table</p>
+     <div className="motion-meta">
+      <p className="eyebrow">Question on the table · {topic.title}</p>
+      <span className="motion-badge" aria-hidden="true">Two seats</span>
+     </div>
      <p className="motion-text">{topic.motion}</p>
     </div>
    )}
@@ -114,12 +116,12 @@ export default function SwitchSidesExercise(){
    {effectiveStage==='topic'&&(
     <section aria-labelledby="step-heading" className="exercise-stage appear">
      <h2 id="step-heading" ref={headingRef} tabIndex={-1}>Which decision would you like to explore?</h2>
-     <p className="lead">Pick one prompt to test how an argument holds up when you swap sides.</p>
+     <p className="lead">Pick a dilemma to test how an argument holds up when you take the opposite seat.</p>
      <fieldset className="choice-group">
       <legend>Choose a topic</legend>
       <div className="choice-grid">
        {switchSidesTopics.map(t=>(
-        <label key={t.id} className={'choice-card'+(state.topicId===t.id?' selected':'')}>
+        <label key={t.id} className={'choice-card topic-card'+(state.topicId===t.id?' selected':'')}>
          <input
           type="radio"
           name="topic"
@@ -131,6 +133,11 @@ export default function SwitchSidesExercise(){
           <span className="choice-title">{t.title}</span>
           <span className="choice-motion">{t.motion}</span>
           <span className="choice-desc">{t.teaser}</span>
+          <span className="seat-preview" aria-hidden="true">
+           <span>{t.positions[0].shortLabel}</span>
+           <ArrowLeftRight size={14}/>
+           <span>{t.positions[1].shortLabel}</span>
+          </span>
          </span>
         </label>
        ))}
@@ -147,7 +154,7 @@ export default function SwitchSidesExercise(){
    {effectiveStage==='choose'&&(
     <section aria-labelledby="step-heading" className="exercise-stage appear">
      <h2 id="step-heading" ref={headingRef} tabIndex={-1}>Which proposal would you try first?</h2>
-     <p>Select one starting proposal. Next you will consider the strongest reason for it before switching sides.</p>
+     <p>Take a seat on one side of the question. You will explain it briefly before sitting across the table.</p>
      {state.error&&(
       <p id={errorId} className="inline-error" role="alert">{state.error}</p>
      )}
@@ -165,6 +172,7 @@ export default function SwitchSidesExercise(){
           onChange={()=>setState(prev=>selectPosition(prev,pos.id))}
          />
          <span className="choice-body">
+          <span className="seat-tag">Seat 0{idx+1}</span>
           <span className="choice-title">{pos.shortLabel}</span>
           <span className="choice-desc">{pos.title}</span>
          </span>
@@ -186,16 +194,26 @@ export default function SwitchSidesExercise(){
     </section>
    )}
 
-   {effectiveStage==='explain'&&chosen&&(
+   {effectiveStage==='explain'&&chosen&&opposing&&(
     <section aria-labelledby="step-heading" className="exercise-stage appear">
      <h2 id="step-heading" ref={headingRef} tabIndex={-1}>Make your case in one sentence, silently or aloud.</h2>
-     <p className="small">No recording or text entry needed. Take a moment to frame your opening reason before testing the opposite view.</p>
-     <article className="perspective-box first-choice-box">
-      <p className="eyebrow">Your first choice · {chosen.shortLabel}</p>
-      <h3>{chosen.title}</h3>
-      <p className="lead">{chosen.caseText}</p>
-      <p className="reflection-prompt"><strong>Consider:</strong> {chosen.promptQuestion}</p>
-     </article>
+     <p className="small">No recording or text entry needed. Frame your opening reason from this seat before crossing the table.</p>
+     <div className="table-arena">
+      <article className="perspective-box first-choice-box">
+       <p className="eyebrow">Your seat · {chosen.shortLabel}</p>
+       <h3>{chosen.title}</h3>
+       <p className="lead">{chosen.caseText}</p>
+       <p className="reflection-prompt"><strong>Consider:</strong> {chosen.promptQuestion}</p>
+      </article>
+      <div className="table-fulcrum" aria-hidden="true">
+       <span className="fulcrum-badge"><ArrowLeftRight size={18}/></span>
+      </div>
+      <aside className="perspective-box waiting-seat" aria-label="Opposite seat waiting">
+       <p className="eyebrow">Across the table</p>
+       <h3>{opposing.shortLabel}</h3>
+       <p className="small">Next you will switch seats and defend the strongest case for this position.</p>
+      </aside>
+     </div>
      <div className="actions stage-actions">
       <button type="button" className="button" onClick={handleNext}>
        <ArrowLeftRight size={19} aria-hidden="true"/> Switch sides
@@ -213,14 +231,27 @@ export default function SwitchSidesExercise(){
    {effectiveStage==='switch'&&chosen&&opposing&&(
     <section aria-labelledby="step-heading" className="exercise-stage">
      <h2 id="step-heading" ref={headingRef} tabIndex={-1}>Now argue for the other side.</h2>
-     <div className="sides-comparison">
+     <p className="small">You have moved across the table. Read the opposing case at full weight, then pick what concern challenges your original view most.</p>
+
+     <div className="table-arena is-switched">
       <article className="perspective-box side-original">
-       <p className="eyebrow">Your first choice</p>
+       <div className="seat-status-row">
+        <p className="eyebrow">Your first choice</p>
+        <span className="seat-muted-pill">Paused</span>
+       </div>
        <h3>{chosen.shortLabel}</h3>
        <p className="side-original-case">{chosen.caseText}</p>
       </article>
-      <article className="perspective-box side-opposing appear-switch">
-       <p className="eyebrow"><ArrowLeftRight size={15} aria-hidden="true"/> The other side</p>
+
+      <div className="table-fulcrum switched" aria-hidden="true">
+       <span className="fulcrum-badge"><ArrowLeftRight size={18}/></span>
+      </div>
+
+      <article className="perspective-box side-opposing is-spotlight appear-switch">
+       <div className="seat-status-row">
+        <p className="eyebrow"><ArrowLeftRight size={15} aria-hidden="true"/> The other side</p>
+        <span className="seat-active-pill">Now arguing</span>
+       </div>
        <h3>{opposing.shortLabel}</h3>
        <p className="lead">{opposing.caseText}</p>
       </article>
@@ -235,7 +266,7 @@ export default function SwitchSidesExercise(){
        <legend>Concerns raised against {chosen.shortLabel.toLowerCase()}</legend>
        <div className="choice-grid">
         {chosen.concerns.map((c,idx)=>(
-         <label key={c.id} className={'choice-card'+(state.concernId===c.id?' selected':'')}>
+         <label key={c.id} className={'choice-card objection-card'+(state.concernId===c.id?' selected':'')}>
           <input
            ref={idx===0?concernRadioRef:undefined}
            type="radio"
@@ -245,6 +276,7 @@ export default function SwitchSidesExercise(){
            onChange={()=>setState(prev=>selectConcern(prev,c.id))}
           />
           <span className="choice-body">
+           <span className="seat-tag">Objection 0{idx+1}</span>
            <span className="choice-title">{c.label}</span>
           </span>
          </label>
@@ -281,7 +313,7 @@ export default function SwitchSidesExercise(){
        <h3>{chosen.shortLabel}</h3>
        <p>{chosen.caseText}</p>
       </article>
-      <article className="perspective-box side-opposing">
+      <article className="perspective-box side-balanced">
        <p className="eyebrow">The other side</p>
        <h3>{opposing.shortLabel}</h3>
        <p>{opposing.caseText}</p>
@@ -290,7 +322,7 @@ export default function SwitchSidesExercise(){
 
      {concern?(
       <div className="task revision-slip">
-       <p className="eyebrow">Concern noted · {concern.label}</p>
+       <p className="eyebrow"><Sparkles size={14} aria-hidden="true"/> Concern noted · {concern.label}</p>
        <h3>One practical revision</h3>
        <p className="lead">{concern.revision}</p>
        <p className="reflection-prompt"><strong>Reflect:</strong> {concern.reflectionFollowUp} Would this change your original decision? Why?</p>
@@ -348,7 +380,7 @@ export default function SwitchSidesExercise(){
         <li>
          <Link href={topic.nextSteps.historical.href}>
           <div>
-           <span className="badge">Past stage</span>
+           <span className="badge past">Past stage</span>
           </div>
           <div>
            <h4 className="row-title">{topic.nextSteps.historical.label}</h4>

@@ -45,6 +45,12 @@ export default async function CollegesPage({searchParams}:{searchParams:Promise<
      <Action href="#enquiry">Prepare a college enquiry</Action>
      <External href={sources.immersion}>View the Delhi programme (InteractUp)</External>
     </div>
+    <div className="partner-strip" aria-label="College journey overview">
+     <span>Campus chapter (published)</span>
+     <span>New Delhi immersion (published)</span>
+     <span>Discussion pilot (proposed)</span>
+     <span>Printable faculty checklist</span>
+    </div>
     <p className="small mt-4">
      InteractUp must confirm dates, fees, capacity and institutional terms. Source checked {dateText(checked)}.
     </p>
@@ -154,11 +160,11 @@ export default async function CollegesPage({searchParams}:{searchParams:Promise<
     <div className="wrap band">
      <Kicker>Faculty preparation</Kicker>
      <h2>Questions to settle before confirming</h2>
-     <p className="lead">Print this page directly from your browser if you are sharing options with an academic committee.</p>
+     <p className="lead">Print this page directly from your browser (<kbd>Ctrl</kbd>+<kbd>P</kbd> / <kbd>Cmd</kbd>+<kbd>P</kbd>) to share questions with an academic committee.</p>
      <dl className="checklist-grid">
-      {checklist.map(([term,desc])=>(
+      {checklist.map(([term,desc],idx)=>(
        <div key={term}>
-        <dt>{term}</dt>
+        <dt><span className="checklist-num">0{idx+1}</span>{term}</dt>
         <dd>{desc}</dd>
        </div>
       ))}
@@ -167,7 +173,7 @@ export default async function CollegesPage({searchParams}:{searchParams:Promise<
    </section>
 
    <section id="enquiry" className="wrap band">
-    <Kicker>Prepare an enquiry</Kicker>
+    <Kicker>Campus memo desk</Kicker>
     <h2>Draft a faculty note for InteractUp</h2>
     <p className="lead">
      Select a format and add optional context below. Your note stays on this device until you copy and paste it yourself.

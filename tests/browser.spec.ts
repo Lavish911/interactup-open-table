@@ -94,12 +94,12 @@ test.describe('opportunity discovery and detail safeguards',()=>{
   await expect(page.locator('.count')).toHaveText('1 of 7 opportunities')
   await expect(page.locator('.rows')).toContainText('Mind Nutrients')
 
-  await page.getByLabel('Goal').selectOption('meet')
+  await page.getByLabel('Goal',{exact:true}).selectOption('meet')
   await page.getByLabel('Search opportunities').fill('')
   await page.getByRole('button',{name:/Apply filters/i}).click()
   await expect(page).toHaveURL(/goal=meet/)
   await expect(page.locator('.rows')).toContainText('Professional Community')
-  await expect(page.getByLabel('Goal')).toHaveValue('meet')
+  await expect(page.getByLabel('Goal',{exact:true})).toHaveValue('meet')
 
   await page.goBack()
   await expect(page).toHaveURL(/q=PEER/)
@@ -117,6 +117,10 @@ test.describe('opportunity discovery and detail safeguards',()=>{
   await page.getByRole('link',{name:/Explore programmes/i}).click()
   await expect(page).toHaveURL(/status=programme/)
   await expect(page.locator('.count')).toHaveText('4 of 7 opportunities')
+
+  await page.locator('.goal-tabs').getByRole('link',{name:'Build'}).click()
+  await expect(page).toHaveURL(/goal=build/)
+  await expect(page.locator('.count')).toHaveText('2 of 7 opportunities')
  })
 
  test('maintains distinct forms and safe past states on details',async ({page})=>{
@@ -165,6 +169,11 @@ test.describe('Switch Sides interactive journey',()=>{
   await page.getByRole('button',{name:/See a possible revision/i}).click()
   await expect(page.locator('main [role="alert"]')).toHaveText('Choose a concern or skip reflection')
   await expect(page.locator('input[name="concern"]').first()).toBeFocused()
+
+  const step3Axe=await new AxeBuilder({page})
+   .withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa'])
+   .analyze()
+  expect(step3Axe.violations,JSON.stringify(step3Axe.violations,null,2)).toEqual([])
 
   await page.getByRole('radio',{name:/Beginners might feel separated/i}).check()
   await page.getByRole('button',{name:/See a possible revision/i}).click()

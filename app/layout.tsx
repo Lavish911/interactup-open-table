@@ -1,5 +1,6 @@
 import './globals.css'
 import {connection} from 'next/server'
+import localFont from 'next/font/local'
 import Link from 'next/link'
 import type {Metadata} from 'next'
 import {Expiry,Navigation} from '@/components/Navigation'
@@ -8,13 +9,29 @@ import {boundary,nowMs,reviewed} from '@/lib/discovery'
 import {base,navigation} from '@/lib/site'
 import {sources} from '@/lib/content'
 
+const inter=localFont({
+ src:'../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+ weight:'100 900',
+ variable:'--font-inter',
+ display:'swap',
+ fallback:['Arial','sans-serif']
+})
+
+const bricolage=localFont({
+ src:'../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2',
+ weight:'200 800',
+ variable:'--font-bricolage',
+ display:'swap',
+ fallback:['Arial','sans-serif']
+})
+
 export const metadata:Metadata={metadataBase:new URL(base),robots:{index:false,follow:true}}
 
 export default async function Layout({children}:{children:React.ReactNode}){
  await connection()
  const now=nowMs(),until=boundary(now)
  return (
-  <html lang="en-IN">
+  <html lang="en-IN" className={`${inter.variable} ${bricolage.variable}`}>
    <body>
     <a href="#main" className="skip">Skip to content</a>
     <header>

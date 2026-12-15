@@ -16,7 +16,10 @@ export default function Pathways({options}:{options:Path[]}){
      const Icon=icons[i]
      return (
       <button type="button" key={goal} aria-pressed={selected===i} onClick={()=>select(i)}>
-       <span className="symbol"><Icon aria-hidden="true"/></span>
+       <div className="options-head">
+        <span className="symbol"><Icon size={21} aria-hidden="true"/></span>
+        <span className="options-num">0{i+1}</span>
+       </div>
        <strong>{goal}</strong>
        <span>{title}</span>
       </button>

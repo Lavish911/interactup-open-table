@@ -44,6 +44,29 @@ export default async function Directory({searchParams}:{searchParams:Promise<Par
    <p className="lead">Find a programme, check a deadline or see what a previous challenge involved.</p>
    <p>{!hasOpen&&<strong>No openings are confirmed right now. </strong>}Programmes describe ongoing formats. Check intake dates before applying.</p>
 
+   <nav aria-label="Quick goal filters" className="goal-tabs">
+    <Link
+     href="/opportunities"
+     className={'goal-tab'+(!goal&&!q&&!filter?' active':'')}
+     aria-current={!goal&&!q&&!filter?'page':undefined}
+    >
+     All ({items.length})
+    </Link>
+    {goals.map(g=>{
+     const active=goal===g
+     return (
+      <Link
+       key={g}
+       href={'/opportunities?goal='+g.toLowerCase()}
+       className={'goal-tab'+(active?' active':'')}
+       aria-current={active?'page':undefined}
+      >
+       {g}
+      </Link>
+     )
+    })}
+   </nav>
+
    <form key={`${q}|${goal}|${filter}`} action="/opportunities" method="get" className="filters">
     <div>
      <label htmlFor="q">Search opportunities</label>
