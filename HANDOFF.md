@@ -86,9 +86,8 @@ No manual code edits by a human participant are claimed here; all repository art
   - `/switch-sides` Mobile: Perf `84`, A11y `100`, Best Practices `100`, SEO `66` (`noindex`), `LCP 1.0 s`, `FCP 1.0 s`, `TBT 660 ms`, `CLS 0`.
 - **Release Screenshots:** Saved in `../neon-review/screenshots/final/` alongside preserved `before/` and `after/` sets.
 
-## 3. Remaining Deployment & Submission Requirements
+## 3. Production Deployment & Remaining Submission Actions
 
-1. Push clean `main` branch (`open-table/`) to GitHub (confirming public/reviewer access as competition requires).
-2. Connect repository to Vercel (Node 20+/24+ runtime, Next.js preset, no secrets or env vars needed), deploy to production HTTPS, and verify all 12 routes + `/404` signed out.
-3. Perform a quick real-phone touch & screen-reader verification pass on the deployed HTTPS URL and re-run Lighthouse over HTTPS.
-4. Record the walkthrough video, finalize the consolidated `.docx`, and submit via the authorised portal before 15 December 2026, 11:59 PM IST.
+1. **GitHub Repository Published (`main`):** https://github.com/Lavish911/interactup-open-table (`PUBLIC`, full commit history preserved).
+2. **Vercel Production Deployed (`interactup-open-table`):** https://interactup-open-table.vercel.app (publicly accessible signed-out over HTTPS; all 12 routes + `/404`, responsive `320px–1440px`, Axe WCAG 2.1 AA, Edge smoke, and production Lighthouse audited; note `canonical` and `sitemap.xml` dynamically resolve to the Vercel production domain via `lib/site.ts`).
+3. **Remaining Participant Actions:** Optional manual physical-phone and screen-reader pass on `https://interactup-open-table.vercel.app`, enabling Vercel 2FA if desired (`https://vercel.com/account/settings/authentication?setup=authenticator`), recording the hackathon walkthrough video, and submitting via the authorised competition portal before 15 December 2026, 11:59 PM IST.

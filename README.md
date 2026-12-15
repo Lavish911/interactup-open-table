@@ -81,10 +81,10 @@ npm run start         # Local production server (port 3000)
 
 ## Deployment
 
-Deploy directly to Vercel with the Next.js framework preset (`npm run build`, Node.js `20+` / `24.x`). No database, authentication, API keys, or environment variables are required.
+Deployed on Vercel using the Next.js framework preset (`npm run build`, Node.js `26.x` on Vercel, compatible with `20+` / `24.x`). No database, authentication, API keys, or environment variables are required.
 
-- **Public Production URL:** *Pending live deployment update*
-- **GitHub Repository:** *Pending push update*
+- **Public Production URL:** https://interactup-open-table.vercel.app
+- **GitHub Repository:** https://github.com/Lavish911/interactup-open-table
 
 ## Content Verification, Accessibility & Privacy
 
