@@ -1,81 +1,111 @@
-# InteractUp — The Open Table (Independent Hackathon Concept)
+# InteractUp — The Open Table
 
-An independent website reimagination for **InteractUp** prepared for the **InteractUp Nexus National Hackathon** (Round 1 submission cutoff: 15 December 2026, 11:59 PM IST).
+> **Independent Hackathon Concept:** This website is a competition reimagination of **InteractUp** built for the **InteractUp Nexus National Hackathon** (Round 1 cutoff: 15 December 2026, 11:59 PM IST). It is **not** InteractUp's official live website (`https://interactup.in/`). InteractUp and its external providers (Google Forms, Unstop, WhatsApp) handle actual registrations, schedules, and enquiries.
 
-> **Disclosure:** This prototype is an independent hackathon concept. InteractUp (`https://interactup.in/`) and its external registration providers (Google Forms, Unstop, WhatsApp) handle actual participation, eligibility, scheduling, and enquiries.
+## Problem Addressed
 
-## Philosophy & Visual Identity
+Research and audit of the public InteractUp digital surface identified practical user barriers:
+- Long motivational leads and competing navigation links made it hard to spot the actual commitment, eligibility, and next step.
+- Dated listings mixed session end dates with later registration widgets (e.g., *The Great Debate* scheduled 13 Dec 2026 still showing registration banners) and some institutional links led to mismatched or sign-in-gated forms (chapter link pointing to a friendship circle form; MBA/PGDM form presented beside general networking).
+- Mobile event tables overflowed narrow screens, while faculty and brand decision-makers lacked structured scoping without unverified reach claims or pricing tiers.
 
-- **Concept:** The Open Table (*"Good ideas need company."*)
-- **Navigation Principle:** Discover. Experience. Connect.
-- **Palette:** Paper (`#FBF7ED`), Ink (`#142629`), Pine (`#00594F`), Deep Pine (`#00433D`), Vermilion (`#B93220`), Yellow (`#FFD265`), Mint (`#DDEDE5`), Secondary Ink (`#465D5B`), Focus Blue (`#153BA0`).
-- **Typography:** Local variable subsets of **Bricolage Grotesque** (display/headings) and **Inter** (body/UI) loaded via `next/font/local` with `Arial` metric fallbacks (`~89.6 KB` combined) under SIL Open Font License 1.1 (`public/bricolage-grotesque-LICENSE.txt`, `public/inter-LICENSE.txt`).
+## Creative Concept & Philosophy
 
-## Tech Stack & Installed Versions
+- **Concept:** **The Open Table** — *"Good ideas need company."*
+- **Navigation Principle:** **Discover. Experience. Connect.**
+- **Visual System:** Warm Paper (`#FBF7ED`), Ink (`#142629`), Pine (`#00594F`), Deep Pine (`#00433D`), Vermilion (`#B93220`), Yellow (`#FFD265`), Mint (`#DDEDE5`), Secondary Ink (`#465D5B`), and Focus Blue (`#153BA0`), set in local variable **Bricolage Grotesque** (headings) and **Inter** (body/UI) with `Arial` metric fallbacks.
+
+## Core Functionality & Routes
+
+- **`/` (Homepage):** Editorial hero with original table artwork (`public/table.webp`), interactive 4-goal task preview (*Speak*, *Build*, *Lead*, *Meet*), curated opportunities, Switch Sides invitation, sourced *TurnCoat* / *MockPress* report clipping, distinct *For colleges* and *For brands* pathways, About, and verified direct contact.
+- **`/opportunities` (Directory):** GET-searchable, bookmarkable directory (`?q=...&goal=...&status=...`) with quick goal pills, explicit status separation (*Open now*, *Programmes*, *Check details*, *Past stages*), empty/recovery states, and browser Back support.
+- **`/opportunities/[slug]` (7 Detail Pages):** `/opportunities/fluency-sessions`, `/opportunities/startup-launchpad`, `/opportunities/mind-nutrients`, `/opportunities/professional-community`, `/opportunities/valuation-vanguard`, `/opportunities/great-debate`, and `/opportunities/committee-selection`, each enforcing verified provider links, conflict warnings, and past-stage safeguards.
+- **`/switch-sides` (Signature Experience):** Private, untimed 4-step tabletop perspective-switching exercise (*Topic A: Making room for beginners*, *Topic B: The first product test*). Features opposing-seat spotlighting, concern-driven practical revisions, Skip reflection, Back, Restart, keyboard accessibility, reduced-motion support, and a static `<noscript>` fallback — with zero scoring, recording, or persistence.
+- **`/colleges` (College Journey):** Separates published Campus Chapter and New Delhi Immersion offers (linking to InteractUp's official estimator) from a proposed discussion pilot, includes a printable `01–08` faculty checklist, and prepares local-only faculty enquiries.
+- **`/brands` (Brand & Sponsor Journey):** Asymmetric Collaboration Ledger separating published categories from open proposals, a 3-stage proposed deliverable example, transparent reporting limits, and a local-only brand enquiry builder.
+- **Unmatched URLs:** Real HTTP `404` (`app/not-found.tsx`) with recovery links.
+
+## Technology Stack
 
 - **Runtime:** Node.js `v26.13.1`, npm `11.20.0`
-- **Framework:** Next.js `16.5.1` (App Router, dynamic request-time rendering with `connection()`)
-- **UI:** React `19.3.1`, React DOM `19.3.1`, Tailwind CSS `4.3.5`, `lucide-react` `1.91.0`
+- **Framework:** Next.js `16.5.1` (App Router, dynamic request-time rendering via `connection()`)
+- **UI & Styling:** React `19.3.1`, React DOM `19.3.1`, Tailwind CSS `4.3.5`, `lucide-react` `1.91.0`, local WOFF2 variable fonts via `next/font/local`
 - **Language:** TypeScript `5.9.3` (strict mode)
-- **Verification:** `tsx` + `node:test`, Playwright `1.66.0`, `@axe-core/playwright` `4.14.1`, ESLint `9` + `eslint-config-next` `16.5.1`
+- **Verification:** `tsx` + `node:test`, Playwright `1.66.0`, `@axe-core/playwright` `4.14.1`, ESLint `9` (`eslint-config-next` `16.5.1`)
 
-## Implemented Routes
+## Project Structure
 
-- `/` — Editorial homepage (Hero + worktable illustration, interactive 4-goal task preview, curated opportunity rows, Switch Sides teaser, sourced TurnCoat/MockPress report, College & Brand invitations, About, and verified footer contact).
-- `/opportunities` — GET-based search and filtering by query tokens (`q`), goal (`speak`, `build`, `lead`, `meet`), and derived status (`open`, `programme`, `check`, `past`), with empty states, clear reset, and visual separation of past stages.
-- `/opportunities/[slug]` — Seven reviewed opportunity detail journeys:
-  - `/opportunities/fluency-sessions`
-  - `/opportunities/startup-launchpad`
-  - `/opportunities/mind-nutrients`
-  - `/opportunities/professional-community`
-  - `/opportunities/valuation-vanguard`
-  - `/opportunities/great-debate`
-  - `/opportunities/committee-selection`
-- `/switch-sides` — Interactive perspective-switching practice exercise (`Topic A: Making room for beginners`, `Topic B: The first product test`) with native radio groups, 4-step progression, validation, opposing-argument switch, concern-specific practical revisions, skip reflection, Back, Start over, keyboard accessibility, reduced-motion support, and `<noscript>` fallback. No scoring, recording, or persistence.
-- `/colleges` — Institutional collaboration page comparing Campus Chapter, New Delhi Immersion (linking to InteractUp's official estimator), and Proposed Discussion Workshop, plus a printable faculty planning checklist and local-only `#enquiry` builder.
-- `/brands` — Corporate/sponsor collaboration page separating published categories from proposed briefs (Challenge, Field/Campus Project, Sponsorship), responsible reporting limits, and local-only `#enquiry` builder.
-- Unknown routes & slugs — Real HTTP `404` (`app/not-found.tsx`) with recovery links.
+```text
+app/
+  layout.tsx                  # Root layout, local fonts, header, footer, expiry guard
+  page.tsx                    # Editorial homepage
+  globals.css                 # Design tokens, base typography, homepage & directory styles
+  activities.css              # Switch Sides tabletop & Colleges/Brands enquiry styles
+  opportunities/page.tsx      # GET search & filter directory
+  opportunities/[slug]/page.tsx # 7 reviewed opportunity detail pages
+  switch-sides/page.tsx       # Signature exercise page + <noscript> fallback
+  colleges/page.tsx           # Institutional partnership journey
+  brands/page.tsx             # Corporate/sponsor partnership journey
+  not-found.tsx / error.tsx   # HTTP 404 & error recovery
+  robots.ts / sitemap.ts      # Prototype noindex robots & route sitemap
+components/
+  Common.tsx                  # Mark, External, Contact, Action, Kicker
+  Navigation.tsx              # Desktop/mobile navigation + tab expiry watcher
+  Pathways.tsx                # Interactive 4-goal selector
+  Listing.tsx                 # Status badges & separated active/past rows
+  SwitchSidesExercise.tsx     # Interactive 4-step tabletop perspective switcher
+  PartnerEnquiry.tsx          # Local-only draft composer, validation & copy fallback
+lib/
+  content.ts                  # Verified sources, check timestamp & 7 opportunity records
+  discovery.ts                # IST date/status precedence, search, filtering & boundary calc
+  switch-sides.ts             # Switch Sides topics & pure state transitions
+  partners.ts                 # Partner formats, field validation & draft assembly
+  site.ts                     # Canonical URL origin & navigation metadata
+tests/
+  unit.test.ts                # 13 unit tests (integrity, clock rules, search, Switch Sides, drafts)
+  browser.spec.ts             # 25 Playwright + axe-core end-to-end & viewport tests
+```
 
-## Setup & Commands
+## Installation, Local Development & Testing
 
 ```bash
 npm install
-npm run typecheck     # tsc --noEmit
-npm run lint          # eslint .
-npm test              # tsx --test tests/unit.test.ts
-npm run build         # next build --webpack
-npm run test:browser  # playwright test (builds/serves via next start on port 3100)
-npm run start         # next start (default port 3000)
+npm run dev           # Local development server (http://localhost:3000)
+npm run typecheck     # TypeScript strict check (tsc --noEmit)
+npm run lint          # ESLint check (eslint .)
+npm test              # 13 unit tests (tsx --test tests/unit.test.ts)
+npm run build         # Production build (next build --webpack)
+npm run test:browser  # 25 Playwright + axe-core checks against next start
+npm run start         # Local production server (port 3000)
 ```
 
-## Content & Maintenance Guide
+## Deployment
 
-- **Opportunity records & links:** `lib/content.ts` (`sources`, `checked`, `number`, `items`, `paths`).
-  - Update `checked` (`+05:30` IST ISO timestamp) only after re-verifying external forms, listings, and the WhatsApp number.
-  - Contact/form verification expires automatically after 7 days (`lib/discovery.ts` `reviewed()`).
-  - Dated openings only show `Open now` when `confirmed` is within 24 hours, `cutoff` is in the future, and `conflict` is not set.
-  - To mark a conflicting registration widget, set `conflict: true` and explain the conflict in `note`.
-- **Switch Sides prompts:** `lib/switch-sides.ts` (`switchSidesTopics` and pure state helpers).
-- **Colleges & Brands formats & fields:** `lib/partners.ts` (`collegeFormats`, `brandFormats`, `collegeFields`, `brandFields`).
+Deploy directly to Vercel with the Next.js framework preset (`npm run build`, Node.js `20+` / `24.x`). No database, authentication, API keys, or environment variables are required.
 
-## Asset & Source Attribution
+- **Public Production URL:** *Pending live deployment update*
+- **GitHub Repository:** *Pending push update*
 
-- `public/table.webp` — Original AI-assisted editorial illustration created for this hackathon concept (credited in the site footer as `Original AI-assisted illustration · 2026`; never presented as a documentary event photograph).
-- Font licenses retained in `public/bricolage-grotesque-LICENSE.txt` and `public/inter-LICENSE.txt`.
-- Organizational descriptions, form destinations, Unstop listings, and LinkedIn activity reports are attributed directly to InteractUp's public pages checked on 15 December 2026 (`../research/` and `../planning/`).
+## Content Verification, Accessibility & Privacy
 
-## Known Limitations & Deployment Status
+- **Content Verification:** Every record in `lib/content.ts` pairs an audited external source with an IST `+05:30` check timestamp (`checked`). Contact links expire automatically after 7 days (`reviewed()`), and dated openings require an active 24-hour positive intake confirmation (`confirmed`) without source conflicts (`conflict`).
+- **Accessibility:** Tested with `@axe-core/playwright` (`0` WCAG 2.1 A/AA violations across all 12 routes and dynamic Switch Sides spotlight states), native radio groups, visible `:focus-visible` outlines (`#153BA0` on light, `#FFD265` on dark), `Escape` menu focus restoration, `prefers-reduced-motion: reduce` support, and `<noscript>` fallbacks.
+- **Privacy Approach:** Zero analytics, cookies, databases, uploads, microphones, or hidden form submissions. Search uses plain GET queries; Switch Sides choices stay purely in React state; Partner enquiries copy locally in browser memory and never embed user text inside `https://wa.me/918383848516` URLs.
 
-- Not yet deployed to a public production hosting URL (verified locally as a clean release candidate ready for GitHub + Vercel deployment).
-- No real backend, CRM, database, or server-side enquiry submission; partner drafts are assembled in browser memory for manual copy/paste into InteractUp's public WhatsApp channel.
-- Verified locally after final visual refinement:
-  - `npm run typecheck`: `0` errors
-  - `npm run lint`: `0` errors, `0` warnings
-  - `npm test`: `13/13` unit tests passing
-  - `npm run build`: clean production `next build --webpack`
-  - `npm run test:browser`: `25/25` Playwright + `@axe-core/playwright` tests passing (`0` WCAG 2.1 A/AA violations across all 12 routes + Switch Sides Step 3 spotlight; `0` horizontal overflow at `320px`, `360px`, `390px`, `768px`, `1024px`, `1440px`)
-  - `200%` zoom (`640px` CSS width) & Microsoft Edge: `0px` overflow and HTTP `200` on tested primary routes
-  - Lighthouse `13.8.0` on `127.0.0.1:3000` (run on final `/` and `/switch-sides` bundle): `/` Desktop Perf `99` / A11y `100` / BP `100` / SEO `69` (`noindex`, `LCP 0.5 s`, `CLS 0.001`); `/` Mobile Perf `83` / A11y `100` / BP `100` / SEO `69` (`LCP 2.0 s`, `CLS 0`); `/switch-sides` Mobile Perf `84` / A11y `100` / BP `100` / SEO `66` (`LCP 1.0 s`, `CLS 0`).
-- Physical smartphone touch testing, Safari/Firefox cross-engine runs, and manual screen-reader (NVDA/VoiceOver) sweeps remain recommended post-deployment.
-- All prototype pages include `robots: { index: false, follow: true }` until adopted (intentionally lowering Lighthouse SEO category scores to `66–69`).
-- Comparative screenshots (`before/`, `after/`, `final/`) and the Neon creative review archive are stored outside the repo at `../neon-review/`.
+## Known Limitations
+
+- No backend database or live CRM integration; partner drafts are manually pasted by the visitor into WhatsApp.
+- Automated verification ran in Chrome and Edge on Windows; physical mobile phone sweeps, Safari/Firefox cross-engine runs, and manual screen-reader (NVDA/VoiceOver) sessions were not conducted locally.
+- `robots: { index: false, follow: true }` stays enabled while this remains an independent hackathon prototype.
+
+## AI-Assisted Development & Asset Attribution
+
+- **AI-Assisted Workflow:**
+  - **ChatGPT:** Competition strategy, phased task specifications, and critical design reviews.
+  - **Codex (Codex Astra Extra High):** Phase 1 organizational research, Phase 2 creative/technical planning, initial Next.js scaffold, catalogue modeling, homepage, and directory foundation.
+  - **Antigravity (Gemini 4 Hydrogen High-Effort):** Remaining implementation (`/switch-sides`, `/colleges`, `/brands`, `PartnerEnquiry`), pre-existing lint/build/filter fixes, automated unit & Playwright suites, Phase 4 visual refinement, Neon review fixes, and production deployment.
+  - **Neon (Google AI Studio):** Independent multimodal screenshot-based creative critique (no direct repository edits).
+- **Assets & Licenses:**
+  - `public/table.webp` — Original AI-assisted editorial worktable illustration created during initial implementation (credited in footer as `Original AI-assisted illustration · 2026`; never framed as documentary event photography).
+  - Font licenses preserved in `public/bricolage-grotesque-LICENSE.txt` and `public/inter-LICENSE.txt` (SIL OFL 1.1).
+  - Icons by `lucide-react` (ISC License).
